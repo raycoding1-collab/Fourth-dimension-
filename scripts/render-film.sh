@@ -19,6 +19,6 @@ done
 echo "[$(date +%T)] joining"
 ffmpeg -loglevel error -y -f concat -safe 0 -i out/acts/list.txt -c copy out/film_silent.mp4
 ffmpeg -loglevel error -y -i out/film_silent.mp4 -i public/audio/mix.wav -i timing/subtitles.srt \
-	-map 0:v -map 1:a -map 2:s -c:v copy -c:a aac -b:a 320k -c:s mov_text -metadata:s:s:0 language=eng \
-	-shortest -movflags +faststart out/the-thickness-of-now_1080p.mp4
+	-map 0:v -map 1:a -map 2:s -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p -c:a aac -b:a 256k -c:s mov_text -metadata:s:s:0 language=eng \
+	-t "$(node -e "console.log(require('./timing/narration.json').total)")" -movflags +faststart out/the-thickness-of-now_1080p.mp4
 echo "[$(date +%T)] done"
