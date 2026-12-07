@@ -50,12 +50,12 @@ def hump(n: int, peak: float = 0.5, power: float = 2.0) -> np.ndarray:
     return (np.sin(0.5 * np.pi * np.minimum(up, dn))) ** power
 
 
-def bell(n: int, f0: float, decay: float, partials=((1, 1.0), (2.01, 0.35), (3.03, 0.18), (4.2, 0.08), (5.43, 0.05)), attack=0.003) -> np.ndarray:
+def bell(n: int, f0: float, decay: float, partials=((1, 1.0), (2.01, 0.22), (3.03, 0.07)), attack=0.012) -> np.ndarray:
     t = tsec(n)
     out = np.zeros(n)
     for ratio, amp in partials:
         f = f0 * ratio
-        if f > SR * 0.45:
+        if f > 6000:  # keep the top end gentle on the ear
             continue
         out += amp * np.sin(2 * np.pi * f * t) * np.exp(-t / (decay / (0.6 + 0.4 * ratio)))
     return out * np.clip(t / attack, 0, 1)
@@ -96,6 +96,16 @@ def sweep_noise(n: int, fc: np.ndarray, q: float, rng) -> np.ndarray:
     return (out / np.maximum(norm, 1e-3))[:n]
 
 
+def soften(x: np.ndarray, corner: float = 4500.0) -> np.ndarray:
+    """Zero-phase gentle low-pass (about -12 dB/octave above `corner`), per channel."""
+    out = np.empty_like(x)
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    g = 1 / (1 + (f / corner) ** 4) ** 0.5
+    for c in range(x.shape[1]):
+        out[:, c] = np.fft.irfft(np.fft.rfft(x[:, c]) * g, len(x))
+    return out
+
+
 def pan(x: np.ndarray, p) -> np.ndarray:
     """Equal-power pan, p in [-1, 1] (scalar or per-sample)."""
     a = (np.asarray(p) + 1) * np.pi / 4
@@ -125,8 +135,7 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
     k = e["kind"]
     if k == "blink":
         n = int(2.5 * SR)
-        x = bell(n, midi(88), 1.2) * 0.5 + bell(n, midi(95), 0.8) * 0.2
-        x += band(noise(n, rng), 5000, 12000) * env_ad(n, 0.05, 0.4) * 0.05
+        x = bell(n, midi(76), 1.4) * 0.5 + bell(n, midi(83), 1.0) * 0.15
         return pan(x, -0.2), 0.32
     if k == "shimmer":
         d = e["dur"]
@@ -136,9 +145,9 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         envl = np.concatenate([hump(int(d * SR), 0.45, 1.5), np.zeros(n - int(d * SR))])
         envl = np.convolve(envl, np.ones(int(0.3 * SR)) / int(0.3 * SR), mode="same")
         for j in range(9):
-            m = penta(rng.integers(10, 16), 62) + e["pitch"]
+            m = penta(rng.integers(5, 11), 57) + e["pitch"]
             f = midi(m) * (1 + rng.uniform(-0.002, 0.002))
-            trem = 0.6 + 0.4 * np.sin(2 * np.pi * rng.uniform(3, 7) * t + rng.uniform(0, 6))
+            trem = 0.7 + 0.3 * np.sin(2 * np.pi * rng.uniform(1.5, 3.5) * t + rng.uniform(0, 6))
             x += np.sin(2 * np.pi * f * t + rng.uniform(0, 6)) * trem / 9
         left = x * envl
         right = np.roll(x, int(0.011 * SR)) * envl
@@ -148,18 +157,18 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         t = tsec(n)
         x = (np.sin(2 * np.pi * midi(38) * t) + 0.6 * np.sin(2 * np.pi * midi(45) * t) + 0.3 * np.sin(2 * np.pi * midi(50) * t))
         x *= hump(n, 0.3, 1.5)
-        x += bell(n, midi(86), 2.5) * 0.25 + bell(n, midi(81), 2.5) * 0.15
+        x += bell(n, midi(74), 2.5) * 0.25 + bell(n, midi(69), 2.5) * 0.15
         return pan(x, 0), 0.17
     if k == "ping":
         n = int(3 * SR)
-        x = bell(n, midi(81 + e["pitch"]), 1.4)
+        x = bell(n, midi(69 + e["pitch"]), 1.4)
         return pan(x, 0.15), 0.3
     if k == "extrude":
         n = int(1.8 * SR)
         t = tsec(n)
         f = midi(62 + e["pitch"]) * 2 ** (np.clip(t / 0.9, 0, 1) * 7 / 12)
         tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(n, 0.25, 0.6)
-        wh = sweep_noise(n, 600 + 3000 * np.clip(t / 0.9, 0, 1), 0.6, rng) * hump(n, 0.35, 1.5)
+        wh = sweep_noise(n, 400 + 1600 * np.clip(t / 0.9, 0, 1), 0.6, rng) * hump(n, 0.35, 1.5)
         return pan(tone * 0.6 + wh * 0.35, np.linspace(-0.5, 0.5, n)), 0.35
     if k == "shudder":
         d = e["dur"]
@@ -175,16 +184,16 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         d = e["dur"]
         n = int((d + 0.6) * SR)
         t = tsec(n) / (d + 0.6)
-        lo, hi = (250, 2500) if k == "whoosh" else (1500, 7000)
+        lo, hi = (200, 1800) if k == "whoosh" else (500, 2800)
         fc = lo * (hi / lo) ** np.sin(np.pi * np.clip(t, 0, 1))
         x = sweep_noise(n, fc, 0.7, rng) * hump(n, 0.55, 2)
         return pan(x, np.linspace(-0.6, 0.6, n)), 0.28 if k == "whoosh" else 0.18
     if k == "tink":
         i, nn = e["i"], e["n"]
         n = int(1.2 * SR)
-        m = penta(int(i / nn * 13), 74)
-        x = bell(n, midi(m), 0.35, partials=((1, 1), (2.76, 0.4), (5.4, 0.2), (8.9, 0.08)))
-        g = 0.22 * (1.0 - 0.45 * i / nn)
+        m = penta(int(i / nn * 11), 62)
+        x = bell(n, midi(m), 0.45, partials=((1, 1), (2.0, 0.15), (3.0, 0.04)))
+        g = 0.16 * (1.0 - 0.4 * i / nn)
         return pan(x, rng.uniform(-0.6, 0.6)), g
     if k == "swell":
         d = e["dur"]
@@ -198,13 +207,13 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         n = int(4 * SR)
         t = tsec(n)
         thump = np.sin(2 * np.pi * (45 + 40 * np.exp(-t / 0.05)) * t) * np.exp(-t / 0.5)
-        x = thump * 0.9 + bell(n, midi(93), 2.0) * 0.4 + band(noise(n, rng), 2000, 12000) * env_ad(n, 0.002, 0.15) * 0.3
+        x = thump * 0.9 + bell(n, midi(81), 2.0) * 0.3 + band(noise(n, rng), 600, 3500) * env_ad(n, 0.01, 0.15) * 0.2
         return pan(x, 0), 0.45
     if k == "riser":
         d = e["dur"]
         n = int(d * SR)
         t = tsec(n) / d
-        x = sweep_noise(n, 300 * (20 ** (t ** 1.6)), 0.5, rng) * t ** 2
+        x = sweep_noise(n, 250 * (10 ** (t ** 1.6)), 0.5, rng) * t ** 2
         f = 110 * 2 ** (t * 2)
         x += 0.3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * t ** 3
         return pan(x, 0), 0.3
@@ -212,7 +221,7 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         s = e["size"]
         n = int(3.5 * SR)
         t = tsec(n)
-        x = band(noise(n, rng), 1500, 16000) * env_ad(n, 0.001, 0.05) * 1.2
+        x = band(noise(n, rng), 600, 4500) * env_ad(n, 0.006, 0.06) * 0.8
         x += np.sin(2 * np.pi * (40 + 30 * np.exp(-t / 0.04)) * t) * np.exp(-t / 0.35) * 0.9 * s
         st = np.zeros((n, 2))
         for _ in range(int(40 + 60 * s)):
@@ -220,23 +229,23 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
             if o >= n - SR:
                 continue
             m = int(0.6 * SR)
-            f0 = rng.uniform(2500, 9000)
-            g = bell(m, f0, rng.uniform(0.04, 0.25), partials=((1, 1), (1.53, 0.5), (2.37, 0.3))) * rng.uniform(0.1, 0.35)
+            f0 = rng.uniform(1000, 3200)
+            g = bell(m, f0, rng.uniform(0.04, 0.25), partials=((1, 1), (1.53, 0.5), (2.37, 0.3))) * rng.uniform(0.06, 0.2)
             st[o : o + m] += pan(g, rng.uniform(-0.9, 0.9))
         st += pan(x, 0)
         return st, 0.38 + 0.1 * s
     if k == "tick":
         v = e["voice"]
         n = int(0.25 * SR)
-        f0 = [1650, 2500, 1250][v]
-        x = band(noise(n, rng), 1500, 9000) * env_ad(n, 0.0005, 0.004) * 0.6
+        f0 = [880, 1180, 660][v]
+        x = band(noise(n, rng), 500, 3000) * env_ad(n, 0.002, 0.005) * 0.35
         x += bell(n, f0, 0.035, partials=((1, 1), (2.3, 0.3)))
         p = [-0.35, 0.35, -0.2][v]
         return pan(x, p), 0.2 * e.get("gain", 1.0)
     if k == "reunion":
         n = int(5 * SR)
         t = tsec(n)
-        x = sum(bell(n, midi(m), 2.5) * a for m, a in [(74, 0.6), (78, 0.4), (81, 0.45), (86, 0.3)])
+        x = sum(bell(n, midi(m), 2.5) * a for m, a in [(62, 0.6), (66, 0.4), (69, 0.45), (74, 0.3)])
         x += np.sin(2 * np.pi * (48 + 30 * np.exp(-t / 0.06)) * t) * np.exp(-t / 0.6) * 0.7
         return pan(x, 0), 0.4
     if k == "chalk":
@@ -247,32 +256,32 @@ def sfx_event(e: dict, rng) -> tuple[np.ndarray, float]:
         for _ in range(int(d * 7)):
             m = int(rng.uniform(0.06, 0.18) * SR)
             o = int(rng.uniform(0, d) * SR)
-            g = band(noise(m, rng), 3000, 11000) * hump(m, 0.3, 1)
+            g = band(noise(m, rng), 900, 3500) * hump(m, 0.3, 1)
             x[o : o + m] += g * rng.uniform(0.3, 1)
-        x += np.concatenate([bell(n - int(0.2 * SR), midi(86), 1.0), np.zeros(int(0.2 * SR))]) * 0.25
-        return pan(x, 0.25), 0.14
+        x += np.concatenate([bell(n - int(0.2 * SR), midi(74), 1.0), np.zeros(int(0.2 * SR))]) * 0.25
+        return pan(x, 0.25), 0.1
     if k == "minus":
         pre = int(1.0 * SR)
         n = int(6 * SR)
         t = tsec(n)
-        rev = (band(noise(pre, rng), 2000, 10000) * np.linspace(0, 1, pre) ** 3)
+        rev = (band(noise(pre, rng), 500, 3500) * np.linspace(0, 1, pre) ** 3)
         x = np.zeros(pre + n)
         x[:pre] += rev * 0.35
         hit = np.sin(2 * np.pi * (36 + 30 * np.exp(-t / 0.08)) * t) * np.exp(-t / 1.2) * 1.0
-        hit += sum(bell(n, midi(m), 3.0) * a for m, a in [(70, 0.4), (74, 0.3), (77, 0.3), (82, 0.15)])
+        hit += sum(bell(n, midi(m), 3.0) * a for m, a in [(58, 0.4), (62, 0.3), (65, 0.3), (70, 0.15)])
         x[pre:] += hit
         st = pan(x, 0)
         return st, 0.48  # note: placed 1 s early below
     if k == "drop":
         n = int(1.6 * SR)
         t = tsec(n)
-        f = midi(79) * 2 ** (-np.clip(t / 1.2, 0, 1) * 12 / 12)
+        f = midi(67) * 2 ** (-np.clip(t / 1.2, 0, 1) * 12 / 12)
         x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_ad(n, 0.01, 0.6) * 0.6
-        x += sweep_noise(n, 3000 * 2 ** (-3 * t), 0.6, rng) * hump(n, 0.4, 2) * 0.4
+        x += sweep_noise(n, 1500 * 2 ** (-3 * t), 0.6, rng) * hump(n, 0.4, 2) * 0.4
         return pan(x, 0.1), 0.25
     if k == "meet":
         n = int(3 * SR)
-        x = bell(n, midi(penta(10 + e["i"], 62)), 1.6)
+        x = bell(n, midi(penta(5 + e["i"], 57)), 1.6)
         return pan(x, rng.uniform(-0.5, 0.5)), 0.22
     raise ValueError(k)
 
@@ -310,8 +319,8 @@ CHORDS = [
 def wavetable(bright: float, size: int = 4096) -> np.ndarray:
     ph = np.arange(size) / size
     w = np.zeros(size)
-    for h in range(1, 24):
-        w += np.sin(2 * np.pi * h * ph) / h ** (2.2 - 1.2 * bright) * (1 if h % 2 or bright > 0.3 else 0.6)
+    for h in range(1, 14):
+        w += np.sin(2 * np.pi * h * ph) / h ** (2.6 - 1.0 * bright) * (1 if h % 2 or bright > 0.3 else 0.6)
     return w / np.max(np.abs(w))
 
 
@@ -355,7 +364,7 @@ def build_music(cfg: dict, total_n: int) -> np.ndarray:
                 seg += pan(wv * g, float(np.clip(p, -1, 1)))
             # octave-up "strings" that only bloom in the crescendos
             if j >= 2:
-                f = midi(m + 12) * (1 + 0.003 * np.sin(2 * np.pi * 5.1 * tt + j))
+                f = midi(m) * (1 + 0.003 * np.sin(2 * np.pi * 5.1 * tt + j))
                 seg += pan(osc(bright, f, rng.uniform()) * 0.16 * e ** 2.2, (j - 3.5) * 0.25)
         root = CHORDS[idx][0]
         seg += pan(np.sin(2 * np.pi * midi(root - 12) * tt) * 0.5 * (0.4 + 0.6 * e), 0)
@@ -371,9 +380,9 @@ def build_music(cfg: dict, total_n: int) -> np.ndarray:
         if tcur >= total_n / SR - 4:
             break
         ci = max(i for i, c in enumerate(cfg["chords"]) if c[0] <= tcur)
-        m = rng.choice(CHORDS[cfg["chords"][ci][1]][2:]) + 12 * rng.integers(1, 3)
+        m = rng.choice(CHORDS[cfg["chords"][ci][1]][2:]) + 12 * rng.integers(0, 2)
         n = int(3.5 * SR)
-        x = bell(n, midi(m), 1.6, partials=((1, 1), (2, 0.2), (3, 0.08), (4.01, 0.05))) * (0.08 + 0.12 * e)
+        x = bell(n, midi(m), 1.6, partials=((1, 1), (2, 0.15), (3, 0.04))) * (0.08 + 0.12 * e)
         i = int(tcur * SR)
         out[i : i + n] += pan(x, rng.uniform(-0.7, 0.7))[: total_n - i]
 
@@ -383,7 +392,7 @@ def build_music(cfg: dict, total_n: int) -> np.ndarray:
         pre = int(2.0 * SR)
         n = int(7 * SR)
         tt = tsec(n)
-        rev = sweep_noise(pre, np.geomspace(400, 6000, pre), 0.8, rng) * np.linspace(0, 1, pre) ** 3 * 0.5
+        rev = sweep_noise(pre, np.geomspace(300, 3000, pre), 0.8, rng) * np.linspace(0, 1, pre) ** 3 * 0.5
         bloom = np.sin(2 * np.pi * 36.7 * tt) * np.exp(-tt / 2.5) * np.clip(tt / 0.02, 0, 1) * 0.9
         bloom += np.sin(2 * np.pi * 73.4 * tt) * np.exp(-tt / 1.8) * 0.3
         buf = np.concatenate([rev, bloom])
@@ -476,9 +485,18 @@ def main() -> None:
     music = 0.55 * music + 0.75 * music_wet
     sfx = 0.75 * sfx + 0.45 * sfx_wet
 
+    # Ear comfort: roll off everything above ~5 kHz in music and sound design
+    # (the voice keeps its own top end for clarity).
+    music = soften(music)
+    sfx = soften(sfx)
+
     print("mix…")
     gm = duck_gain(voice, 9.0)[:, None]
     gs = duck_gain(voice, 3.5)[:, None]
+    # gentle de-essing shelf on the voice: -4 dB above ~7 kHz
+    fv = np.fft.rfftfreq(len(voice), 1 / SR)
+    shelf = 1 - (1 - 10 ** (-4 / 20)) / (1 + np.exp(-(fv - 7000) / 800))
+    voice = np.fft.irfft(np.fft.rfft(voice) * shelf, len(voice))
     v = voice / (np.max(np.abs(voice)) + 1e-9)
     v_st = np.stack([v, v], axis=1)
     m_level = 0.30 / (np.percentile(np.abs(music), 99.5) + 1e-9)
