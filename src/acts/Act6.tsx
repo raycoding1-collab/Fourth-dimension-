@@ -12,6 +12,7 @@ import {lerpCam, type CamSpec} from '../lib/camera';
 import {useProjector} from '../lib/useProjector';
 import {assertTimelike, ticks, type V3} from '../lib/physics';
 import {C} from '../theme';
+import {actSeconds, cue, word} from '../timing';
 
 // ACT 6: GRAVITY IS BENT TIME.
 // Horizontal = height above the ground, vertical = time (two space
@@ -80,15 +81,33 @@ const appleX = (t: number) => {
 // The apple's own (free-fall) coordinates: shift each moment so the apple stays put.
 const warp = (p: V3, k: number): V3 => [p[0] + k * (X_APPLE - appleX(p[1])), p[1], p[2]];
 
+const SHATTER = word('a6.forget', 'trampoline').start + 0.25;
+const EVERYDAY = cue('a6.everyday');
+const BENT = cue('a6.time');
+const CLOCKS = cue('a6.clocks');
+const APPLE_L = cue('a6.apple');
+const FOLLOWS = cue('a6.follows');
+const STRAIGHTEST = word('a6.follows', 'straightest');
+const SPACETIME = word('a6.follows', 'spacetime');
+const BECAUSE = word('a6.follows', 'because');
+const BENDS = word('a6.follows', 'bends');
+const SLOWER = word('a6.follows', 'slower');
+const END = actSeconds('Act6');
+// The apple's worldline is drawn bottom-up over [A0, A1]; it lets go
+// (diagram time T_DROP) just as the narrator says "isn't pulled down".
+const A1 = STRAIGHTEST.start - 0.2;
+const DROP_AT = APPLE_L.start + 0.5;
+const F = 2.5 / 12;
+const A0 = (DROP_AT - F * A1) / (1 - F);
 const BEAT = {
-	tramp: [0, 3],
-	shatter: 2.6,
-	diagram: [3.5, 7.5],
-	clocks: [8, 17],
-	apple: [17, 25],
-	grid: [21, 26],
-	morph: [30.5, 34],
-	unmorph: [37, 39.5],
+	tramp: [0, SHATTER],
+	shatter: SHATTER,
+	diagram: [SHATTER + 0.5, EVERYDAY.start + 2.5],
+	clocks: [CLOCKS.start - 0.6, CLOCKS.end + 2.4],
+	apple: [A0, A1],
+	grid: [STRAIGHTEST.start - 0.4, SPACETIME.end],
+	morph: [STRAIGHTEST.start, SPACETIME.end + 0.3],
+	unmorph: [BECAUSE.start, BENDS.start + 0.2],
 } as const;
 
 // The rubber-sheet cliché (we break it).
@@ -115,13 +134,13 @@ export const Act6: React.FC = () => {
 	const t = useTime();
 	const camT: CamSpec = {pos: [4, 11.5, 13], target: [2.5, 4.2, 0], fov: 40};
 	const camD: CamSpec = {pos: [5.8, 6.9, 22], target: [2.4, 6.0, 0], fov: 40, shiftX: 0.1};
-	const cam = lerpCam(camT, camD, easeInOut(remap(t, 2.2, 6.5)));
+	const cam = lerpCam(camT, camD, easeInOut(remap(t, SHATTER - 0.6, SHATTER + 4.5)));
 	const project = useProjector(cam);
 
 	const tramp = 1 - smooth(remap(t, BEAT.shatter, BEAT.shatter + 0.15));
 	const diag = smooth(remap(t, ...BEAT.diagram));
 	const clockY = TOP * easeInOut(remap(t, ...BEAT.clocks));
-	const appleY = lerp(0, TOP, remap(t, BEAT.apple[0] - 6, BEAT.apple[1]));
+	const appleY = lerp(0, TOP, remap(t, BEAT.apple[0], BEAT.apple[1]));
 	const grid = smooth(remap(t, ...BEAT.grid));
 	const k = easeInOut(remap(t, ...BEAT.morph)) * (1 - easeInOut(remap(t, ...BEAT.unmorph)));
 
@@ -157,8 +176,8 @@ export const Act6: React.FC = () => {
 	const heightLbl = project([3, -0.75, 0]);
 
 	return (
-		<ActFrame lift={0.5}>
-			<Stage cam={cam}>
+		<ActFrame>
+			<Stage cam={cam} env={{nebula: 0.6, stars: 0.9, dust: 0.45, dustCenter: [2.5, 6, 0], dustSize: 12, focus: 19, aperture: 1.1, seed: 19}}>
 				{/* the cliche */}
 				{tramp > 0 ? (
 					<group position={TRAMP_C}>
@@ -191,9 +210,12 @@ export const Act6: React.FC = () => {
 				</group>
 				<Filament points={groundW} color={C.magenta} radius={0.02} halo={0.4} base={diag * 0.8} tip={0} endFade={0.6} />
 				{/* gravity's real effect: a gradient of slow time near the ground */}
-				{[0.25, 0.9, 1.6].map((x, i) => (
-					<Filament key={i} points={w(clockLine(x))} color={C.magenta} radius={0.004} halo={0.22} haloRadius={0.45 - i * 0.12} base={diag * (0.25 - i * 0.07)} tip={0} endFade={0.8} />
-				))}
+				{(() => {
+					const swell = 1 + 1.6 * (window4(t, BENT.start, BENT.start + 0.4, BENT.end + 0.6, BENT.end + 2) + window4(t, SLOWER.start - 0.2, SLOWER.start + 0.2, SLOWER.end + 0.8, SLOWER.end + 2));
+					return [0.25, 0.9, 1.6].map((x, i) => (
+					<Filament key={i} points={w(clockLine(x))} color={C.magenta} radius={0.004} halo={0.22} haloRadius={0.45 - i * 0.12} base={diag * (0.25 - i * 0.07) * swell} tip={0} endFade={0.8} />
+					));
+				})()}
 				{/* free-fall coordinates: the apple's own straight lines */}
 				{grid > 0 ? gridLines.map((p, i) => <Filament key={`g${i}`} points={p} color={C.magenta} radius={0.005} halo={0.2} base={0.6 * grid} tip={0} endFade={1.2} />) : null}
 				{/* clocks */}
@@ -212,13 +234,13 @@ export const Act6: React.FC = () => {
 			<Label x={lowLbl.x} y={lowLbl.y} size={14} opacity={diag * 0.85}>
 				lower clock
 			</Label>
-			<Label x={lowLbl.x} y={lowLbl.y} dy={24} size={11} opacity={diag * smooth(remap(t, 12, 14)) * 0.9} color="#FF8DB9">
+			<Label x={lowLbl.x} y={lowLbl.y} dy={24} size={11} opacity={diag * smooth(remap(t, CLOCKS.start + 1, CLOCKS.end)) * 0.9} color="#FF8DB9">
 				ticks slower
 			</Label>
 			<Label x={groundLbl.x} y={groundLbl.y} size={13} opacity={diag * 0.7} color="#FF8DB9">
 				ground
 			</Label>
-			<Label x={appleLbl.x} y={appleLbl.y} dx={24} align="left" size={13} opacity={smooth(remap(t, BEAT.apple[0] + 3, BEAT.apple[0] + 4)) * 0.85 * (1 - k)}>
+			<Label x={appleLbl.x} y={appleLbl.y} dx={24} align="left" size={13} opacity={smooth(remap(t, DROP_AT, DROP_AT + 1)) * 0.85 * (1 - k)}>
 				the apple
 			</Label>
 			<Label x={appleLbl.x} y={appleLbl.y} dx={24} align="left" size={13} opacity={k * 0.85}>
@@ -230,10 +252,10 @@ export const Act6: React.FC = () => {
 			<Label x={heightLbl.x} y={heightLbl.y} size={13} opacity={diag * 0.6}>
 				height →
 			</Label>
-			<Caption pos="tl" opacity={window4(t, BEAT.diagram[0], BEAT.diagram[1], 38, 39.8)} accent={C.magenta}>
+			<Caption pos="tl" opacity={window4(t, BEAT.diagram[0], BEAT.diagram[1], END - 2, END - 0.3)} accent={C.magenta}>
 				Two dimensions of space hidden: only height is shown.
 			</Caption>
-			<Caption pos="bl" opacity={window4(t, 10, 11.5, 38, 39.8)} accent={C.magenta} maxWidth={720}>
+			<Caption pos="bl" opacity={window4(t, CLOCKS.start, CLOCKS.start + 1.5, END - 2, END - 0.3)} accent={C.magenta} maxWidth={720}>
 				Exaggerated. A clock at Earth's surface runs slow by only about 1 part in a billion compared with one far out in space.
 			</Caption>
 		</ActFrame>

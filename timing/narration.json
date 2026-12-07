@@ -1,0 +1,2376 @@
+{
+ "voice": "af_heart",
+ "speed": 0.82,
+ "total": 293.028,
+ "acts": [
+  {
+   "id": "Act0",
+   "start": 0.0,
+   "duration": 18.983,
+   "lines": [
+    {
+     "id": "a0.photo",
+     "text": "A photograph can show you where something was.",
+     "start": 7.4,
+     "end": 10.152,
+     "words": [
+      {
+       "w": "A",
+       "raw": "A",
+       "start": 7.4,
+       "end": 7.673
+      },
+      {
+       "w": "photograph",
+       "raw": "photograph",
+       "start": 7.673,
+       "end": 8.327
+      },
+      {
+       "w": "can",
+       "raw": "can",
+       "start": 8.327,
+       "end": 8.538
+      },
+      {
+       "w": "show",
+       "raw": "show",
+       "start": 8.538,
+       "end": 8.882
+      },
+      {
+       "w": "you",
+       "raw": "you",
+       "start": 8.882,
+       "end": 9.052
+      },
+      {
+       "w": "where",
+       "raw": "where",
+       "start": 9.052,
+       "end": 9.281
+      },
+      {
+       "w": "something",
+       "raw": "something",
+       "start": 9.281,
+       "end": 9.827
+      },
+      {
+       "w": "was",
+       "raw": "was.",
+       "start": 9.827,
+       "end": 10.152
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a0.when",
+     "text": "But not when.",
+     "start": 10.852,
+     "end": 11.983,
+     "words": [
+      {
+       "w": "But",
+       "raw": "But",
+       "start": 10.852,
+       "end": 11.055
+      },
+      {
+       "w": "not",
+       "raw": "not",
+       "start": 11.055,
+       "end": 11.565
+      },
+      {
+       "w": "when",
+       "raw": "when.",
+       "start": 11.565,
+       "end": 11.983
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act1",
+   "start": 18.983,
+   "duration": 32.143,
+   "lines": [
+    {
+     "id": "a1.three",
+     "text": "Three directions.",
+     "start": 2.6,
+     "end": 3.965,
+     "words": [
+      {
+       "w": "Three",
+       "raw": "Three",
+       "start": 2.6,
+       "end": 2.985
+      },
+      {
+       "w": "directions",
+       "raw": "directions.",
+       "start": 2.985,
+       "end": 3.965
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.lr",
+     "text": "Left and right.",
+     "start": 4.565,
+     "end": 5.803,
+     "words": [
+      {
+       "w": "Left",
+       "raw": "Left",
+       "start": 4.565,
+       "end": 4.998
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 4.998,
+       "end": 5.185
+      },
+      {
+       "w": "right",
+       "raw": "right.",
+       "start": 5.185,
+       "end": 5.802
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.fb",
+     "text": "Forward and back.",
+     "start": 7.403,
+     "end": 8.747,
+     "words": [
+      {
+       "w": "Forward",
+       "raw": "Forward",
+       "start": 7.402,
+       "end": 7.945
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 7.945,
+       "end": 8.144
+      },
+      {
+       "w": "back",
+       "raw": "back.",
+       "start": 8.144,
+       "end": 8.746
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.ud",
+     "text": "Up and down.",
+     "start": 10.547,
+     "end": 11.741,
+     "words": [
+      {
+       "w": "Up",
+       "raw": "Up",
+       "start": 10.546,
+       "end": 10.828
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 10.828,
+       "end": 11.01
+      },
+      {
+       "w": "down",
+       "raw": "down.",
+       "start": 11.01,
+       "end": 11.741
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.fourth",
+     "text": "There is a fourth.",
+     "start": 15.341,
+     "end": 16.557,
+     "words": [
+      {
+       "w": "There",
+       "raw": "There",
+       "start": 15.341,
+       "end": 15.672
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 15.672,
+       "end": 15.779
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 15.779,
+       "end": 15.891
+      },
+      {
+       "w": "fourth",
+       "raw": "fourth.",
+       "start": 15.891,
+       "end": 16.557
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.notspace",
+     "text": "But it isn't another direction in space.",
+     "start": 17.957,
+     "end": 20.347,
+     "words": [
+      {
+       "w": "But",
+       "raw": "But",
+       "start": 17.957,
+       "end": 18.263
+      },
+      {
+       "w": "it",
+       "raw": "it",
+       "start": 18.263,
+       "end": 18.263
+      },
+      {
+       "w": "isn't",
+       "raw": "isn't",
+       "start": 18.263,
+       "end": 18.772
+      },
+      {
+       "w": "another",
+       "raw": "another",
+       "start": 18.772,
+       "end": 19.04
+      },
+      {
+       "w": "direction",
+       "raw": "direction",
+       "start": 19.04,
+       "end": 19.616
+      },
+      {
+       "w": "in",
+       "raw": "in",
+       "start": 19.616,
+       "end": 19.744
+      },
+      {
+       "w": "space",
+       "raw": "space.",
+       "start": 19.744,
+       "end": 20.346
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.point",
+     "text": "You can't point at it.",
+     "start": 21.547,
+     "end": 23.04,
+     "words": [
+      {
+       "w": "You",
+       "raw": "You",
+       "start": 21.546,
+       "end": 21.827
+      },
+      {
+       "w": "can't",
+       "raw": "can't",
+       "start": 21.827,
+       "end": 22.112
+      },
+      {
+       "w": "point",
+       "raw": "point",
+       "start": 22.112,
+       "end": 22.559
+      },
+      {
+       "w": "at",
+       "raw": "at",
+       "start": 22.559,
+       "end": 22.754
+      },
+      {
+       "w": "it",
+       "raw": "it.",
+       "start": 22.754,
+       "end": 23.04
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a1.travel",
+     "text": "You can only travel along it, and you've been doing it your whole life.",
+     "start": 24.04,
+     "end": 28.243,
+     "words": [
+      {
+       "w": "You",
+       "raw": "You",
+       "start": 24.04,
+       "end": 24.266
+      },
+      {
+       "w": "can",
+       "raw": "can",
+       "start": 24.266,
+       "end": 24.468
+      },
+      {
+       "w": "only",
+       "raw": "only",
+       "start": 24.468,
+       "end": 24.864
+      },
+      {
+       "w": "travel",
+       "raw": "travel",
+       "start": 24.864,
+       "end": 25.298
+      },
+      {
+       "w": "along",
+       "raw": "along",
+       "start": 25.298,
+       "end": 25.731
+      },
+      {
+       "w": "it",
+       "raw": "it,",
+       "start": 25.731,
+       "end": 26.039
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 26.039,
+       "end": 26.161
+      },
+      {
+       "w": "you've",
+       "raw": "you've",
+       "start": 26.161,
+       "end": 26.469
+      },
+      {
+       "w": "been",
+       "raw": "been",
+       "start": 26.469,
+       "end": 26.681
+      },
+      {
+       "w": "doing",
+       "raw": "doing",
+       "start": 26.681,
+       "end": 27.145
+      },
+      {
+       "w": "it",
+       "raw": "it",
+       "start": 27.145,
+       "end": 27.145
+      },
+      {
+       "w": "your",
+       "raw": "your",
+       "start": 27.145,
+       "end": 27.424
+      },
+      {
+       "w": "whole",
+       "raw": "whole",
+       "start": 27.424,
+       "end": 27.649
+      },
+      {
+       "w": "life",
+       "raw": "life.",
+       "start": 27.649,
+       "end": 28.242
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act2",
+   "start": 51.125,
+   "duration": 37.513,
+   "lines": [
+    {
+     "id": "a2.imagine",
+     "text": "Imagine creatures living on this surface.",
+     "start": 5.5,
+     "end": 8.231,
+     "words": [
+      {
+       "w": "Imagine",
+       "raw": "Imagine",
+       "start": 5.5,
+       "end": 5.966
+      },
+      {
+       "w": "creatures",
+       "raw": "creatures",
+       "start": 5.966,
+       "end": 6.741
+      },
+      {
+       "w": "living",
+       "raw": "living",
+       "start": 6.741,
+       "end": 6.991
+      },
+      {
+       "w": "on",
+       "raw": "on",
+       "start": 6.991,
+       "end": 7.312
+      },
+      {
+       "w": "this",
+       "raw": "this",
+       "start": 7.312,
+       "end": 7.628
+      },
+      {
+       "w": "surface",
+       "raw": "surface.",
+       "start": 7.628,
+       "end": 8.231
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a2.sheet",
+     "text": "For them, each moment is one flat sheet.",
+     "start": 9.831,
+     "end": 12.732,
+     "words": [
+      {
+       "w": "For",
+       "raw": "For",
+       "start": 9.831,
+       "end": 10.078
+      },
+      {
+       "w": "them",
+       "raw": "them,",
+       "start": 10.078,
+       "end": 10.648
+      },
+      {
+       "w": "each",
+       "raw": "each",
+       "start": 10.648,
+       "end": 10.921
+      },
+      {
+       "w": "moment",
+       "raw": "moment",
+       "start": 10.921,
+       "end": 11.432
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 11.432,
+       "end": 11.54
+      },
+      {
+       "w": "one",
+       "raw": "one",
+       "start": 11.54,
+       "end": 11.861
+      },
+      {
+       "w": "flat",
+       "raw": "flat",
+       "start": 11.861,
+       "end": 12.26
+      },
+      {
+       "w": "sheet",
+       "raw": "sheet.",
+       "start": 12.26,
+       "end": 12.732
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a2.stack",
+     "text": "Stack those moments, and their whole history becomes a single shape.",
+     "start": 14.732,
+     "end": 18.913,
+     "words": [
+      {
+       "w": "Stack",
+       "raw": "Stack",
+       "start": 14.732,
+       "end": 15.123
+      },
+      {
+       "w": "those",
+       "raw": "those",
+       "start": 15.123,
+       "end": 15.446
+      },
+      {
+       "w": "moments",
+       "raw": "moments,",
+       "start": 15.446,
+       "end": 16.203
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 16.203,
+       "end": 16.3
+      },
+      {
+       "w": "their",
+       "raw": "their",
+       "start": 16.3,
+       "end": 16.586
+      },
+      {
+       "w": "whole",
+       "raw": "whole",
+       "start": 16.586,
+       "end": 16.903
+      },
+      {
+       "w": "history",
+       "raw": "history",
+       "start": 16.903,
+       "end": 17.371
+      },
+      {
+       "w": "becomes",
+       "raw": "becomes",
+       "start": 17.371,
+       "end": 17.839
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 17.839,
+       "end": 18.043
+      },
+      {
+       "w": "single",
+       "raw": "single",
+       "start": 18.043,
+       "end": 18.397
+      },
+      {
+       "w": "shape",
+       "raw": "shape.",
+       "start": 18.397,
+       "end": 18.914
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a2.time",
+     "text": "Their time is the direction we just drew.",
+     "start": 28.913,
+     "end": 31.537,
+     "words": [
+      {
+       "w": "Their",
+       "raw": "Their",
+       "start": 28.914,
+       "end": 29.2
+      },
+      {
+       "w": "time",
+       "raw": "time",
+       "start": 29.2,
+       "end": 29.538
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 29.538,
+       "end": 29.684
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 29.684,
+       "end": 29.817
+      },
+      {
+       "w": "direction",
+       "raw": "direction",
+       "start": 29.817,
+       "end": 30.418
+      },
+      {
+       "w": "we",
+       "raw": "we",
+       "start": 30.418,
+       "end": 30.541
+      },
+      {
+       "w": "just",
+       "raw": "just",
+       "start": 30.541,
+       "end": 31.043
+      },
+      {
+       "w": "drew",
+       "raw": "drew.",
+       "start": 31.043,
+       "end": 31.538
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a2.us",
+     "text": "Now let's do the same thing to us.",
+     "start": 33.537,
+     "end": 35.713,
+     "words": [
+      {
+       "w": "Now",
+       "raw": "Now",
+       "start": 33.538,
+       "end": 33.834
+      },
+      {
+       "w": "let's",
+       "raw": "let's",
+       "start": 33.834,
+       "end": 34.066
+      },
+      {
+       "w": "do",
+       "raw": "do",
+       "start": 34.066,
+       "end": 34.386
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 34.386,
+       "end": 34.512
+      },
+      {
+       "w": "same",
+       "raw": "same",
+       "start": 34.512,
+       "end": 34.928
+      },
+      {
+       "w": "thing",
+       "raw": "thing",
+       "start": 34.928,
+       "end": 35.153
+      },
+      {
+       "w": "to",
+       "raw": "to",
+       "start": 35.153,
+       "end": 35.372
+      },
+      {
+       "w": "us",
+       "raw": "us.",
+       "start": 35.372,
+       "end": 35.714
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act3",
+   "start": 88.639,
+   "duration": 58.917,
+   "lines": [
+    {
+     "id": "a3.circles",
+     "text": "Earth doesn't move in circles.",
+     "start": 7.5,
+     "end": 9.463,
+     "words": [
+      {
+       "w": "Earth",
+       "raw": "Earth",
+       "start": 7.5,
+       "end": 7.841
+      },
+      {
+       "w": "doesn't",
+       "raw": "doesn't",
+       "start": 7.841,
+       "end": 8.284
+      },
+      {
+       "w": "move",
+       "raw": "move",
+       "start": 8.284,
+       "end": 8.513
+      },
+      {
+       "w": "in",
+       "raw": "in",
+       "start": 8.513,
+       "end": 8.774
+      },
+      {
+       "w": "circles",
+       "raw": "circles.",
+       "start": 8.774,
+       "end": 9.462
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.never",
+     "text": "In spacetime, it never returns to the same place.",
+     "start": 10.363,
+     "end": 13.755,
+     "words": [
+      {
+       "w": "In",
+       "raw": "In",
+       "start": 10.362,
+       "end": 10.621
+      },
+      {
+       "w": "spacetime",
+       "raw": "spacetime,",
+       "start": 10.621,
+       "end": 11.457
+      },
+      {
+       "w": "it",
+       "raw": "it",
+       "start": 11.457,
+       "end": 11.663
+      },
+      {
+       "w": "never",
+       "raw": "never",
+       "start": 11.663,
+       "end": 11.865
+      },
+      {
+       "w": "returns",
+       "raw": "returns",
+       "start": 11.865,
+       "end": 12.408
+      },
+      {
+       "w": "to",
+       "raw": "to",
+       "start": 12.408,
+       "end": 12.721
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 12.721,
+       "end": 12.725
+      },
+      {
+       "w": "same",
+       "raw": "same",
+       "start": 12.725,
+       "end": 13.221
+      },
+      {
+       "w": "place",
+       "raw": "place.",
+       "start": 13.221,
+       "end": 13.754
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.spirals",
+     "text": "It spirals forever upward.",
+     "start": 14.555,
+     "end": 16.496,
+     "words": [
+      {
+       "w": "It",
+       "raw": "It",
+       "start": 14.554,
+       "end": 14.725
+      },
+      {
+       "w": "spirals",
+       "raw": "spirals",
+       "start": 14.725,
+       "end": 15.423
+      },
+      {
+       "w": "forever",
+       "raw": "forever",
+       "start": 15.423,
+       "end": 15.951
+      },
+      {
+       "w": "upward",
+       "raw": "upward.",
+       "start": 15.951,
+       "end": 16.496
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.slice",
+     "text": "Every moment is a slice of this block.",
+     "start": 23.496,
+     "end": 26.056,
+     "words": [
+      {
+       "w": "Every",
+       "raw": "Every",
+       "start": 23.496,
+       "end": 23.808
+      },
+      {
+       "w": "moment",
+       "raw": "moment",
+       "start": 23.808,
+       "end": 24.429
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 24.429,
+       "end": 24.509
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 24.509,
+       "end": 24.629
+      },
+      {
+       "w": "slice",
+       "raw": "slice",
+       "start": 24.629,
+       "end": 25.126
+      },
+      {
+       "w": "of",
+       "raw": "of",
+       "start": 25.126,
+       "end": 25.281
+      },
+      {
+       "w": "this",
+       "raw": "this",
+       "start": 25.281,
+       "end": 25.479
+      },
+      {
+       "w": "block",
+       "raw": "block.",
+       "start": 25.479,
+       "end": 26.056
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.now",
+     "text": "Now is just one slice.",
+     "start": 26.656,
+     "end": 28.448,
+     "words": [
+      {
+       "w": "Now",
+       "raw": "Now",
+       "start": 26.656,
+       "end": 26.961
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 26.961,
+       "end": 27.109
+      },
+      {
+       "w": "just",
+       "raw": "just",
+       "start": 27.109,
+       "end": 27.467
+      },
+      {
+       "w": "one",
+       "raw": "one",
+       "start": 27.467,
+       "end": 27.859
+      },
+      {
+       "w": "slice",
+       "raw": "slice.",
+       "start": 27.859,
+       "end": 28.448
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.moving",
+     "text": "But someone moving past you slices the block at a different angle.",
+     "start": 32.448,
+     "end": 36.715,
+     "words": [
+      {
+       "w": "But",
+       "raw": "But",
+       "start": 32.448,
+       "end": 32.64
+      },
+      {
+       "w": "someone",
+       "raw": "someone",
+       "start": 32.64,
+       "end": 33.158
+      },
+      {
+       "w": "moving",
+       "raw": "moving",
+       "start": 33.158,
+       "end": 33.662
+      },
+      {
+       "w": "past",
+       "raw": "past",
+       "start": 33.662,
+       "end": 33.901
+      },
+      {
+       "w": "you",
+       "raw": "you",
+       "start": 33.901,
+       "end": 34.23
+      },
+      {
+       "w": "slices",
+       "raw": "slices",
+       "start": 34.23,
+       "end": 34.645
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 34.645,
+       "end": 34.885
+      },
+      {
+       "w": "block",
+       "raw": "block",
+       "start": 34.885,
+       "end": 35.239
+      },
+      {
+       "w": "at",
+       "raw": "at",
+       "start": 35.239,
+       "end": 35.451
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 35.451,
+       "end": 35.564
+      },
+      {
+       "w": "different",
+       "raw": "different",
+       "start": 35.564,
+       "end": 36.066
+      },
+      {
+       "w": "angle",
+       "raw": "angle.",
+       "start": 36.066,
+       "end": 36.714
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.holds",
+     "text": "Their now holds different events than yours.",
+     "start": 39.215,
+     "end": 41.839,
+     "words": [
+      {
+       "w": "Their",
+       "raw": "Their",
+       "start": 39.214,
+       "end": 39.339
+      },
+      {
+       "w": "now",
+       "raw": "now",
+       "start": 39.339,
+       "end": 39.637
+      },
+      {
+       "w": "holds",
+       "raw": "holds",
+       "start": 39.637,
+       "end": 40.151
+      },
+      {
+       "w": "different",
+       "raw": "different",
+       "start": 40.151,
+       "end": 40.644
+      },
+      {
+       "w": "events",
+       "raw": "events",
+       "start": 40.644,
+       "end": 40.99
+      },
+      {
+       "w": "than",
+       "raw": "than",
+       "start": 40.99,
+       "end": 41.339
+      },
+      {
+       "w": "yours",
+       "raw": "yours.",
+       "start": 41.339,
+       "end": 41.838
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.neither",
+     "text": "Neither slice is the true one.",
+     "start": 43.839,
+     "end": 46.015,
+     "words": [
+      {
+       "w": "Neither",
+       "raw": "Neither",
+       "start": 43.838,
+       "end": 44.346
+      },
+      {
+       "w": "slice",
+       "raw": "slice",
+       "start": 44.346,
+       "end": 44.821
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 44.821,
+       "end": 45.006
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 45.006,
+       "end": 45.031
+      },
+      {
+       "w": "true",
+       "raw": "true",
+       "start": 45.031,
+       "end": 45.461
+      },
+      {
+       "w": "one",
+       "raw": "one.",
+       "start": 45.461,
+       "end": 46.014
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a3.block",
+     "text": "That's why many physicists picture the whole block as real at once, though what now really means is still argued over.",
+     "start": 48.015,
+     "end": 55.417,
+     "words": [
+      {
+       "w": "That's",
+       "raw": "That's",
+       "start": 48.014,
+       "end": 48.286
+      },
+      {
+       "w": "why",
+       "raw": "why",
+       "start": 48.286,
+       "end": 48.692
+      },
+      {
+       "w": "many",
+       "raw": "many",
+       "start": 48.692,
+       "end": 48.948
+      },
+      {
+       "w": "physicists",
+       "raw": "physicists",
+       "start": 48.948,
+       "end": 49.664
+      },
+      {
+       "w": "picture",
+       "raw": "picture",
+       "start": 49.664,
+       "end": 50.202
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 50.202,
+       "end": 50.202
+      },
+      {
+       "w": "whole",
+       "raw": "whole",
+       "start": 50.202,
+       "end": 50.695
+      },
+      {
+       "w": "block",
+       "raw": "block",
+       "start": 50.695,
+       "end": 51.091
+      },
+      {
+       "w": "as",
+       "raw": "as",
+       "start": 51.091,
+       "end": 51.11
+      },
+      {
+       "w": "real",
+       "raw": "real",
+       "start": 51.11,
+       "end": 51.565
+      },
+      {
+       "w": "at",
+       "raw": "at",
+       "start": 51.565,
+       "end": 51.757
+      },
+      {
+       "w": "once",
+       "raw": "once,",
+       "start": 51.757,
+       "end": 52.294
+      },
+      {
+       "w": "though",
+       "raw": "though",
+       "start": 52.294,
+       "end": 52.465
+      },
+      {
+       "w": "what",
+       "raw": "what",
+       "start": 52.465,
+       "end": 52.816
+      },
+      {
+       "w": "now",
+       "raw": "now",
+       "start": 52.816,
+       "end": 52.987
+      },
+      {
+       "w": "really",
+       "raw": "really",
+       "start": 52.987,
+       "end": 53.445
+      },
+      {
+       "w": "means",
+       "raw": "means",
+       "start": 53.445,
+       "end": 53.843
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 53.843,
+       "end": 53.982
+      },
+      {
+       "w": "still",
+       "raw": "still",
+       "start": 53.982,
+       "end": 54.327
+      },
+      {
+       "w": "argued",
+       "raw": "argued",
+       "start": 54.327,
+       "end": 54.893
+      },
+      {
+       "w": "over",
+       "raw": "over.",
+       "start": 54.893,
+       "end": 55.417
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act4",
+   "start": 147.556,
+   "duration": 30.135,
+   "lines": [
+    {
+     "id": "a4.nothing",
+     "text": "Nothing outruns light.",
+     "start": 10.0,
+     "end": 11.664,
+     "words": [
+      {
+       "w": "Nothing",
+       "raw": "Nothing",
+       "start": 10.0,
+       "end": 10.395
+      },
+      {
+       "w": "outruns",
+       "raw": "outruns",
+       "start": 10.395,
+       "end": 11.107
+      },
+      {
+       "w": "light",
+       "raw": "light.",
+       "start": 11.107,
+       "end": 11.664
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a4.rule",
+     "text": "That's not just a rule about speed.",
+     "start": 16.164,
+     "end": 18.511,
+     "words": [
+      {
+       "w": "That's",
+       "raw": "That's",
+       "start": 16.164,
+       "end": 16.455
+      },
+      {
+       "w": "not",
+       "raw": "not",
+       "start": 16.455,
+       "end": 16.756
+      },
+      {
+       "w": "just",
+       "raw": "just",
+       "start": 16.756,
+       "end": 17.115
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 17.115,
+       "end": 17.386
+      },
+      {
+       "w": "rule",
+       "raw": "rule",
+       "start": 17.386,
+       "end": 17.677
+      },
+      {
+       "w": "about",
+       "raw": "about",
+       "start": 17.677,
+       "end": 17.917
+      },
+      {
+       "w": "speed",
+       "raw": "speed.",
+       "start": 17.917,
+       "end": 18.511
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a4.shape",
+     "text": "It's the shape of spacetime itself.",
+     "start": 18.911,
+     "end": 21.151,
+     "words": [
+      {
+       "w": "It's",
+       "raw": "It's",
+       "start": 18.911,
+       "end": 19.182
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 19.182,
+       "end": 19.182
+      },
+      {
+       "w": "shape",
+       "raw": "shape",
+       "start": 19.182,
+       "end": 19.618
+      },
+      {
+       "w": "of",
+       "raw": "of",
+       "start": 19.618,
+       "end": 19.729
+      },
+      {
+       "w": "spacetime",
+       "raw": "spacetime",
+       "start": 19.729,
+       "end": 20.527
+      },
+      {
+       "w": "itself",
+       "raw": "itself.",
+       "start": 20.527,
+       "end": 21.151
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a4.future",
+     "text": "Every possible future has to fit inside this cone.",
+     "start": 22.551,
+     "end": 26.135,
+     "words": [
+      {
+       "w": "Every",
+       "raw": "Every",
+       "start": 22.551,
+       "end": 22.962
+      },
+      {
+       "w": "possible",
+       "raw": "possible",
+       "start": 22.962,
+       "end": 23.595
+      },
+      {
+       "w": "future",
+       "raw": "future",
+       "start": 23.595,
+       "end": 24.141
+      },
+      {
+       "w": "has",
+       "raw": "has",
+       "start": 24.141,
+       "end": 24.422
+      },
+      {
+       "w": "to",
+       "raw": "to",
+       "start": 24.422,
+       "end": 24.629
+      },
+      {
+       "w": "fit",
+       "raw": "fit",
+       "start": 24.629,
+       "end": 24.832
+      },
+      {
+       "w": "inside",
+       "raw": "inside",
+       "start": 24.832,
+       "end": 25.228
+      },
+      {
+       "w": "this",
+       "raw": "this",
+       "start": 25.228,
+       "end": 25.623
+      },
+      {
+       "w": "cone",
+       "raw": "cone.",
+       "start": 25.623,
+       "end": 26.135
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act5",
+   "start": 177.691,
+   "duration": 47.272,
+   "lines": [
+    {
+     "id": "a5.always",
+     "text": "You're always moving through spacetime.",
+     "start": 4.0,
+     "end": 6.112,
+     "words": [
+      {
+       "w": "You're",
+       "raw": "You're",
+       "start": 4.0,
+       "end": 4.222
+      },
+      {
+       "w": "always",
+       "raw": "always",
+       "start": 4.222,
+       "end": 4.569
+      },
+      {
+       "w": "moving",
+       "raw": "moving",
+       "start": 4.569,
+       "end": 4.983
+      },
+      {
+       "w": "through",
+       "raw": "through",
+       "start": 4.983,
+       "end": 5.34
+      },
+      {
+       "w": "spacetime",
+       "raw": "spacetime.",
+       "start": 5.34,
+       "end": 6.112
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a5.still",
+     "text": "Sit still, and all of that motion goes into time.",
+     "start": 6.912,
+     "end": 10.133,
+     "words": [
+      {
+       "w": "Sit",
+       "raw": "Sit",
+       "start": 6.912,
+       "end": 7.221
+      },
+      {
+       "w": "still",
+       "raw": "still,",
+       "start": 7.221,
+       "end": 7.694
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 7.694,
+       "end": 7.879
+      },
+      {
+       "w": "all",
+       "raw": "all",
+       "start": 7.879,
+       "end": 8.057
+      },
+      {
+       "w": "of",
+       "raw": "of",
+       "start": 8.057,
+       "end": 8.336
+      },
+      {
+       "w": "that",
+       "raw": "that",
+       "start": 8.336,
+       "end": 8.515
+      },
+      {
+       "w": "motion",
+       "raw": "motion",
+       "start": 8.515,
+       "end": 9.046
+      },
+      {
+       "w": "goes",
+       "raw": "goes",
+       "start": 9.046,
+       "end": 9.288
+      },
+      {
+       "w": "into",
+       "raw": "into",
+       "start": 9.288,
+       "end": 9.628
+      },
+      {
+       "w": "time",
+       "raw": "time.",
+       "start": 9.628,
+       "end": 10.133
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a5.move",
+     "text": "Move through space, and you take some of it away from time.",
+     "start": 10.933,
+     "end": 14.475,
+     "words": [
+      {
+       "w": "Move",
+       "raw": "Move",
+       "start": 10.933,
+       "end": 11.335
+      },
+      {
+       "w": "through",
+       "raw": "through",
+       "start": 11.335,
+       "end": 11.651
+      },
+      {
+       "w": "space",
+       "raw": "space,",
+       "start": 11.651,
+       "end": 12.222
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 12.222,
+       "end": 12.429
+      },
+      {
+       "w": "you",
+       "raw": "you",
+       "start": 12.429,
+       "end": 12.479
+      },
+      {
+       "w": "take",
+       "raw": "take",
+       "start": 12.479,
+       "end": 12.945
+      },
+      {
+       "w": "some",
+       "raw": "some",
+       "start": 12.945,
+       "end": 13.068
+      },
+      {
+       "w": "of",
+       "raw": "of",
+       "start": 13.068,
+       "end": 13.285
+      },
+      {
+       "w": "it",
+       "raw": "it",
+       "start": 13.285,
+       "end": 13.454
+      },
+      {
+       "w": "away",
+       "raw": "away",
+       "start": 13.454,
+       "end": 13.731
+      },
+      {
+       "w": "from",
+       "raw": "from",
+       "start": 13.731,
+       "end": 13.903
+      },
+      {
+       "w": "time",
+       "raw": "time.",
+       "start": 13.903,
+       "end": 14.474
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a5.clock",
+     "text": "So the traveller's clock shows less time: shrunk by exactly this factor.",
+     "start": 20.475,
+     "end": 25.275,
+     "words": [
+      {
+       "w": "So",
+       "raw": "So",
+       "start": 20.474,
+       "end": 20.772
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 20.772,
+       "end": 20.849
+      },
+      {
+       "w": "traveller's",
+       "raw": "traveller's",
+       "start": 20.849,
+       "end": 21.423
+      },
+      {
+       "w": "clock",
+       "raw": "clock",
+       "start": 21.423,
+       "end": 21.843
+      },
+      {
+       "w": "shows",
+       "raw": "shows",
+       "start": 21.843,
+       "end": 22.299
+      },
+      {
+       "w": "less",
+       "raw": "less",
+       "start": 22.299,
+       "end": 22.566
+      },
+      {
+       "w": "time",
+       "raw": "time:",
+       "start": 22.566,
+       "end": 23.12
+      },
+      {
+       "w": "shrunk",
+       "raw": "shrunk",
+       "start": 23.12,
+       "end": 23.567
+      },
+      {
+       "w": "by",
+       "raw": "by",
+       "start": 23.567,
+       "end": 23.829
+      },
+      {
+       "w": "exactly",
+       "raw": "exactly",
+       "start": 23.829,
+       "end": 24.427
+      },
+      {
+       "w": "this",
+       "raw": "this",
+       "start": 24.427,
+       "end": 24.648
+      },
+      {
+       "w": "factor",
+       "raw": "factor.",
+       "start": 24.648,
+       "end": 25.274
+      }
+     ],
+     "added": true
+    },
+    {
+     "id": "a5.minus",
+     "text": "One minus sign changes everything.",
+     "start": 32.775,
+     "end": 35.249,
+     "words": [
+      {
+       "w": "One",
+       "raw": "One",
+       "start": 32.774,
+       "end": 33.049
+      },
+      {
+       "w": "minus",
+       "raw": "minus",
+       "start": 33.049,
+       "end": 33.455
+      },
+      {
+       "w": "sign",
+       "raw": "sign",
+       "start": 33.455,
+       "end": 33.879
+      },
+      {
+       "w": "changes",
+       "raw": "changes",
+       "start": 33.879,
+       "end": 34.521
+      },
+      {
+       "w": "everything",
+       "raw": "everything.",
+       "start": 34.521,
+       "end": 35.249
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a5.space",
+     "text": "In space, the straight path is the shortest.",
+     "start": 37.049,
+     "end": 39.887,
+     "words": [
+      {
+       "w": "In",
+       "raw": "In",
+       "start": 37.049,
+       "end": 37.337
+      },
+      {
+       "w": "space",
+       "raw": "space,",
+       "start": 37.337,
+       "end": 37.946
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 37.946,
+       "end": 37.946
+      },
+      {
+       "w": "straight",
+       "raw": "straight",
+       "start": 37.946,
+       "end": 38.468
+      },
+      {
+       "w": "path",
+       "raw": "path",
+       "start": 38.468,
+       "end": 38.858
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 38.858,
+       "end": 38.869
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 38.869,
+       "end": 39.06
+      },
+      {
+       "w": "shortest",
+       "raw": "shortest.",
+       "start": 39.06,
+       "end": 39.886
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a5.most",
+     "text": "In spacetime, the straight path takes the most time.",
+     "start": 40.487,
+     "end": 43.772,
+     "words": [
+      {
+       "w": "In",
+       "raw": "In",
+       "start": 40.486,
+       "end": 40.76
+      },
+      {
+       "w": "spacetime",
+       "raw": "spacetime,",
+       "start": 40.76,
+       "end": 41.527
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 41.527,
+       "end": 41.707
+      },
+      {
+       "w": "straight",
+       "raw": "straight",
+       "start": 41.707,
+       "end": 42.171
+      },
+      {
+       "w": "path",
+       "raw": "path",
+       "start": 42.171,
+       "end": 42.317
+      },
+      {
+       "w": "takes",
+       "raw": "takes",
+       "start": 42.317,
+       "end": 42.757
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 42.757,
+       "end": 42.87
+      },
+      {
+       "w": "most",
+       "raw": "most",
+       "start": 42.87,
+       "end": 43.219
+      },
+      {
+       "w": "time",
+       "raw": "time.",
+       "start": 43.219,
+       "end": 43.772
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act6",
+   "start": 224.963,
+   "duration": 39.036,
+   "lines": [
+    {
+     "id": "a6.forget",
+     "text": "Forget the trampoline.",
+     "start": 3.6,
+     "end": 5.157,
+     "words": [
+      {
+       "w": "Forget",
+       "raw": "Forget",
+       "start": 3.6,
+       "end": 4.081
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 4.081,
+       "end": 4.125
+      },
+      {
+       "w": "trampoline",
+       "raw": "trampoline.",
+       "start": 4.125,
+       "end": 5.157
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a6.everyday",
+     "text": "For everyday things, like a falling apple, gravity is mostly not bent space.",
+     "start": 5.957,
+     "end": 11.12,
+     "words": [
+      {
+       "w": "For",
+       "raw": "For",
+       "start": 5.957,
+       "end": 6.215
+      },
+      {
+       "w": "everyday",
+       "raw": "everyday",
+       "start": 6.215,
+       "end": 6.766
+      },
+      {
+       "w": "things",
+       "raw": "things,",
+       "start": 6.766,
+       "end": 7.264
+      },
+      {
+       "w": "like",
+       "raw": "like",
+       "start": 7.264,
+       "end": 7.615
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 7.615,
+       "end": 7.728
+      },
+      {
+       "w": "falling",
+       "raw": "falling",
+       "start": 7.728,
+       "end": 8.19
+      },
+      {
+       "w": "apple",
+       "raw": "apple,",
+       "start": 8.19,
+       "end": 8.754
+      },
+      {
+       "w": "gravity",
+       "raw": "gravity",
+       "start": 8.754,
+       "end": 9.2
+      },
+      {
+       "w": "is",
+       "raw": "is",
+       "start": 9.2,
+       "end": 9.367
+      },
+      {
+       "w": "mostly",
+       "raw": "mostly",
+       "start": 9.367,
+       "end": 9.829
+      },
+      {
+       "w": "not",
+       "raw": "not",
+       "start": 9.829,
+       "end": 10.223
+      },
+      {
+       "w": "bent",
+       "raw": "bent",
+       "start": 10.223,
+       "end": 10.598
+      },
+      {
+       "w": "space",
+       "raw": "space.",
+       "start": 10.598,
+       "end": 11.12
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a6.time",
+     "text": "It's bent time.",
+     "start": 11.42,
+     "end": 12.743,
+     "words": [
+      {
+       "w": "It's",
+       "raw": "It's",
+       "start": 11.42,
+       "end": 11.74
+      },
+      {
+       "w": "bent",
+       "raw": "bent",
+       "start": 11.74,
+       "end": 12.043
+      },
+      {
+       "w": "time",
+       "raw": "time.",
+       "start": 12.043,
+       "end": 12.742
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a6.clocks",
+     "text": "Down here, closer to the ground, clocks tick more slowly.",
+     "start": 14.343,
+     "end": 18.055,
+     "words": [
+      {
+       "w": "Down",
+       "raw": "Down",
+       "start": 14.342,
+       "end": 14.728
+      },
+      {
+       "w": "here",
+       "raw": "here,",
+       "start": 14.728,
+       "end": 15.139
+      },
+      {
+       "w": "closer",
+       "raw": "closer",
+       "start": 15.139,
+       "end": 15.502
+      },
+      {
+       "w": "to",
+       "raw": "to",
+       "start": 15.502,
+       "end": 15.702
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 15.702,
+       "end": 15.899
+      },
+      {
+       "w": "ground",
+       "raw": "ground,",
+       "start": 15.899,
+       "end": 16.488
+      },
+      {
+       "w": "clocks",
+       "raw": "clocks",
+       "start": 16.488,
+       "end": 16.891
+      },
+      {
+       "w": "tick",
+       "raw": "tick",
+       "start": 16.891,
+       "end": 17.046
+      },
+      {
+       "w": "more",
+       "raw": "more",
+       "start": 17.046,
+       "end": 17.446
+      },
+      {
+       "w": "slowly",
+       "raw": "slowly.",
+       "start": 17.446,
+       "end": 18.054
+      }
+     ],
+     "added": true
+    },
+    {
+     "id": "a6.apple",
+     "text": "The apple isn't pulled down.",
+     "start": 21.855,
+     "end": 23.668,
+     "words": [
+      {
+       "w": "The",
+       "raw": "The",
+       "start": 21.854,
+       "end": 22.074
+      },
+      {
+       "w": "apple",
+       "raw": "apple",
+       "start": 22.074,
+       "end": 22.309
+      },
+      {
+       "w": "isn't",
+       "raw": "isn't",
+       "start": 22.309,
+       "end": 22.744
+      },
+      {
+       "w": "pulled",
+       "raw": "pulled",
+       "start": 22.744,
+       "end": 23.041
+      },
+      {
+       "w": "down",
+       "raw": "down.",
+       "start": 23.041,
+       "end": 23.668
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a6.follows",
+     "text": "It follows the straightest possible path through spacetime, and because time runs slower near the ground, that path bends toward it.",
+     "start": 24.268,
+     "end": 33.036,
+     "words": [
+      {
+       "w": "It",
+       "raw": "It",
+       "start": 24.268,
+       "end": 24.333
+      },
+      {
+       "w": "follows",
+       "raw": "follows",
+       "start": 24.333,
+       "end": 25.011
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 25.011,
+       "end": 25.1
+      },
+      {
+       "w": "straightest",
+       "raw": "straightest",
+       "start": 25.1,
+       "end": 25.806
+      },
+      {
+       "w": "possible",
+       "raw": "possible",
+       "start": 25.806,
+       "end": 26.594
+      },
+      {
+       "w": "path",
+       "raw": "path",
+       "start": 26.594,
+       "end": 26.724
+      },
+      {
+       "w": "through",
+       "raw": "through",
+       "start": 26.724,
+       "end": 27.093
+      },
+      {
+       "w": "spacetime",
+       "raw": "spacetime,",
+       "start": 27.093,
+       "end": 28.187
+      },
+      {
+       "w": "and",
+       "raw": "and",
+       "start": 28.187,
+       "end": 28.263
+      },
+      {
+       "w": "because",
+       "raw": "because",
+       "start": 28.263,
+       "end": 28.805
+      },
+      {
+       "w": "time",
+       "raw": "time",
+       "start": 28.805,
+       "end": 29.168
+      },
+      {
+       "w": "runs",
+       "raw": "runs",
+       "start": 29.168,
+       "end": 29.484
+      },
+      {
+       "w": "slower",
+       "raw": "slower",
+       "start": 29.484,
+       "end": 29.84
+      },
+      {
+       "w": "near",
+       "raw": "near",
+       "start": 29.84,
+       "end": 30.237
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 30.237,
+       "end": 30.372
+      },
+      {
+       "w": "ground",
+       "raw": "ground,",
+       "start": 30.372,
+       "end": 31.156
+      },
+      {
+       "w": "that",
+       "raw": "that",
+       "start": 31.156,
+       "end": 31.289
+      },
+      {
+       "w": "path",
+       "raw": "path",
+       "start": 31.289,
+       "end": 31.611
+      },
+      {
+       "w": "bends",
+       "raw": "bends",
+       "start": 31.611,
+       "end": 32.055
+      },
+      {
+       "w": "toward",
+       "raw": "toward",
+       "start": 32.055,
+       "end": 32.705
+      },
+      {
+       "w": "it",
+       "raw": "it.",
+       "start": 32.705,
+       "end": 33.036
+      }
+     ],
+     "added": false
+    }
+   ]
+  },
+  {
+   "id": "Act7",
+   "start": 263.999,
+   "duration": 29.029,
+   "lines": [
+    {
+     "id": "a7.moment",
+     "text": "You are not a moment.",
+     "start": 12.0,
+     "end": 13.515,
+     "words": [
+      {
+       "w": "You",
+       "raw": "You",
+       "start": 12.0,
+       "end": 12.11
+      },
+      {
+       "w": "are",
+       "raw": "are",
+       "start": 12.11,
+       "end": 12.363
+      },
+      {
+       "w": "not",
+       "raw": "not",
+       "start": 12.363,
+       "end": 12.687
+      },
+      {
+       "w": "a",
+       "raw": "a",
+       "start": 12.687,
+       "end": 12.873
+      },
+      {
+       "w": "moment",
+       "raw": "moment.",
+       "start": 12.873,
+       "end": 13.514
+      }
+     ],
+     "added": false
+    },
+    {
+     "id": "a7.thread",
+     "text": "You are the whole thread.",
+     "start": 15.515,
+     "end": 17.029,
+     "words": [
+      {
+       "w": "You",
+       "raw": "You",
+       "start": 15.514,
+       "end": 15.775
+      },
+      {
+       "w": "are",
+       "raw": "are",
+       "start": 15.775,
+       "end": 15.914
+      },
+      {
+       "w": "the",
+       "raw": "the",
+       "start": 15.914,
+       "end": 16.131
+      },
+      {
+       "w": "whole",
+       "raw": "whole",
+       "start": 16.131,
+       "end": 16.438
+      },
+      {
+       "w": "thread",
+       "raw": "thread.",
+       "start": 16.438,
+       "end": 17.029
+      }
+     ],
+     "added": false
+    }
+   ]
+  }
+ ]
+}

@@ -85,7 +85,7 @@ void main() {
 		a = pow(f, 2.2) * uHalo * lum;
 		col = mix(uColor, hot, clamp(tip * 0.4, 0.0, 1.0));
 	} else {
-		col = mix(uColor * (0.55 + 0.55 * f), hot, clamp(pow(f, 5.0) * 0.45 + tip * 0.8 + blink * uBlinkK * 0.25, 0.0, 1.0));
+		col = mix(uColor * (0.55 + 0.55 * f), hot, clamp(pow(f, 6.0) * 0.28 + tip * 0.8 + blink * uBlinkK * 0.2, 0.0, 1.0));
 		col *= lum;
 		a = 1.0;
 	}

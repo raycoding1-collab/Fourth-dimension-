@@ -1,0 +1,280 @@
+{
+ "voice": "af_heart",
+ "speed": 0.82,
+ "note": "Narration script. 'lead' = silence (s) before the act's first line, 'after' = silence after a line, 'tail' = silence after the act's last line. Visual beats are keyed to line ids (cues). Lines marked added:true are bridging lines not in the original brief.",
+ "acts": [
+  {
+   "id": "Act0",
+   "lead": 7.4,
+   "tail": 7.0,
+   "lines": [
+    {
+     "id": "a0.photo",
+     "text": "A photograph can show you where something was.",
+     "after": 0.7
+    },
+    {
+     "id": "a0.when",
+     "text": "But not when.",
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "Act1",
+   "lead": 2.6,
+   "tail": 1.4,
+   "lines": [
+    {
+     "id": "a1.three",
+     "text": "Three directions.",
+     "after": 0.6
+    },
+    {
+     "id": "a1.lr",
+     "text": "Left and right.",
+     "after": 1.6
+    },
+    {
+     "id": "a1.fb",
+     "text": "Forward and back.",
+     "after": 1.8
+    },
+    {
+     "id": "a1.ud",
+     "text": "Up and down.",
+     "after": 3.6
+    },
+    {
+     "id": "a1.fourth",
+     "text": "There is a fourth.",
+     "after": 1.4
+    },
+    {
+     "id": "a1.notspace",
+     "text": "But it isn't another direction in space.",
+     "after": 1.2
+    },
+    {
+     "id": "a1.point",
+     "text": "You can't point at it.",
+     "after": 1.0
+    },
+    {
+     "id": "a1.travel",
+     "text": "You can only travel along it, and you've been doing it your whole life.",
+     "after": 2.5
+    }
+   ]
+  },
+  {
+   "id": "Act2",
+   "lead": 5.5,
+   "tail": 1.0,
+   "lines": [
+    {
+     "id": "a2.imagine",
+     "text": "Imagine creatures living on this surface.",
+     "after": 1.6
+    },
+    {
+     "id": "a2.sheet",
+     "text": "For them, each moment is one flat sheet.",
+     "after": 2.0
+    },
+    {
+     "id": "a2.stack",
+     "text": "Stack those moments, and their whole history becomes a single shape.",
+     "after": 10.0
+    },
+    {
+     "id": "a2.time",
+     "text": "Their time is the direction we just drew.",
+     "after": 2.0
+    },
+    {
+     "id": "a2.us",
+     "text": "Now let's do the same thing to us.",
+     "after": 0.8
+    }
+   ]
+  },
+  {
+   "id": "Act3",
+   "lead": 7.5,
+   "tail": 3.5,
+   "lines": [
+    {
+     "id": "a3.circles",
+     "text": "Earth doesn't move in circles.",
+     "after": 0.9
+    },
+    {
+     "id": "a3.never",
+     "text": "In spacetime, it never returns to the same place.",
+     "after": 0.8
+    },
+    {
+     "id": "a3.spirals",
+     "text": "It spirals forever upward.",
+     "after": 7.0
+    },
+    {
+     "id": "a3.slice",
+     "text": "Every moment is a slice of this block.",
+     "after": 0.6
+    },
+    {
+     "id": "a3.now",
+     "text": "Now is just one slice.",
+     "after": 4.0
+    },
+    {
+     "id": "a3.moving",
+     "text": "But someone moving past you slices the block at a different angle.",
+     "after": 2.5
+    },
+    {
+     "id": "a3.holds",
+     "text": "Their now holds different events than yours.",
+     "after": 2.0
+    },
+    {
+     "id": "a3.neither",
+     "text": "Neither slice is the true one.",
+     "after": 2.0
+    },
+    {
+     "id": "a3.block",
+     "text": "That's why many physicists picture the whole block as real at once, though what now really means is still argued over.",
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "Act4",
+   "lead": 10.0,
+   "tail": 4.0,
+   "lines": [
+    {
+     "id": "a4.nothing",
+     "text": "Nothing outruns light.",
+     "after": 4.5
+    },
+    {
+     "id": "a4.rule",
+     "text": "That's not just a rule about speed.",
+     "after": 0.4
+    },
+    {
+     "id": "a4.shape",
+     "text": "It's the shape of spacetime itself.",
+     "after": 1.4
+    },
+    {
+     "id": "a4.future",
+     "text": "Every possible future has to fit inside this cone.",
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "Act5",
+   "lead": 4.0,
+   "tail": 3.5,
+   "lines": [
+    {
+     "id": "a5.always",
+     "text": "You're always moving through spacetime.",
+     "after": 0.8
+    },
+    {
+     "id": "a5.still",
+     "text": "Sit still, and all of that motion goes into time.",
+     "after": 0.8
+    },
+    {
+     "id": "a5.move",
+     "text": "Move through space, and you take some of it away from time.",
+     "after": 6.0
+    },
+    {
+     "id": "a5.clock",
+     "text": "So the traveller's clock shows less time: shrunk by exactly this factor.",
+     "after": 7.5,
+     "added": true
+    },
+    {
+     "id": "a5.minus",
+     "text": "One minus sign changes everything.",
+     "after": 1.8
+    },
+    {
+     "id": "a5.space",
+     "text": "In space, the straight path is the shortest.",
+     "after": 0.6
+    },
+    {
+     "id": "a5.most",
+     "text": "In spacetime, the straight path takes the most time.",
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "Act6",
+   "lead": 3.6,
+   "tail": 6.0,
+   "lines": [
+    {
+     "id": "a6.forget",
+     "text": "Forget the trampoline.",
+     "after": 0.8
+    },
+    {
+     "id": "a6.everyday",
+     "text": "For everyday things, like a falling apple, gravity is mostly not bent space.",
+     "after": 0.3
+    },
+    {
+     "id": "a6.time",
+     "text": "It's bent time.",
+     "after": 1.6
+    },
+    {
+     "id": "a6.clocks",
+     "text": "Down here, closer to the ground, clocks tick more slowly.",
+     "after": 3.8,
+     "added": true
+    },
+    {
+     "id": "a6.apple",
+     "text": "The apple isn't pulled down.",
+     "after": 0.6
+    },
+    {
+     "id": "a6.follows",
+     "text": "It follows the straightest possible path through spacetime, and because time runs slower near the ground, that path bends toward it.",
+     "after": 0
+    }
+   ]
+  },
+  {
+   "id": "Act7",
+   "lead": 12.0,
+   "tail": 12.0,
+   "lines": [
+    {
+     "id": "a7.moment",
+     "text": "You are not a moment.",
+     "after": 2.0
+    },
+    {
+     "id": "a7.thread",
+     "text": "You are the whole thread.",
+     "after": 0
+    }
+   ]
+  }
+ ]
+}

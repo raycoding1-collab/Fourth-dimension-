@@ -1,0 +1,224 @@
+1
+00:00:07,400 --> 00:00:10,402
+A photograph can show you where something was.
+
+2
+00:00:10,852 --> 00:00:12,233
+But not when.
+
+3
+00:00:21,583 --> 00:00:23,198
+Three directions.
+
+4
+00:00:23,548 --> 00:00:25,036
+Left and right.
+
+5
+00:00:26,385 --> 00:00:27,980
+Forward and back.
+
+6
+00:00:29,529 --> 00:00:30,974
+Up and down.
+
+7
+00:00:34,324 --> 00:00:35,790
+There is a fourth.
+
+8
+00:00:36,940 --> 00:00:39,580
+But it isn't another direction in space.
+
+9
+00:00:40,529 --> 00:00:42,273
+You can't point at it.
+
+10
+00:00:43,023 --> 00:00:45,914
+You can only travel along it, and you've been
+
+11
+00:00:45,664 --> 00:00:47,476
+doing it your whole life.
+
+12
+00:00:56,625 --> 00:00:59,606
+Imagine creatures living on this surface.
+
+13
+00:01:00,956 --> 00:01:04,107
+For them, each moment is one flat sheet.
+
+14
+00:01:05,857 --> 00:01:08,746
+Stack those moments, and their whole history
+
+15
+00:01:08,496 --> 00:01:10,288
+becomes a single shape.
+
+16
+00:01:20,039 --> 00:01:22,912
+Their time is the direction we just drew.
+
+17
+00:01:24,663 --> 00:01:27,088
+Now let's do the same thing to us.
+
+18
+00:01:36,139 --> 00:01:38,352
+Earth doesn't move in circles.
+
+19
+00:01:39,001 --> 00:01:42,644
+In spacetime, it never returns to the same place.
+
+20
+00:01:43,193 --> 00:01:45,385
+It spirals forever upward.
+
+21
+00:01:52,135 --> 00:01:54,945
+Every moment is a slice of this block.
+
+22
+00:01:55,295 --> 00:01:57,337
+Now is just one slice.
+
+23
+00:02:01,087 --> 00:02:04,128
+But someone moving past you slices the block
+
+24
+00:02:03,878 --> 00:02:05,604
+at a different angle.
+
+25
+00:02:07,853 --> 00:02:10,728
+Their now holds different events than yours.
+
+26
+00:02:12,477 --> 00:02:14,904
+Neither slice is the true one.
+
+27
+00:02:16,653 --> 00:02:19,584
+That's why many physicists picture the whole
+
+28
+00:02:19,334 --> 00:02:22,334
+block as real at once, though what now really
+
+29
+00:02:22,084 --> 00:02:24,306
+means is still argued over.
+
+30
+00:02:37,556 --> 00:02:39,470
+Nothing outruns light.
+
+31
+00:02:43,720 --> 00:02:46,317
+That's not just a rule about speed.
+
+32
+00:02:46,467 --> 00:02:48,957
+It's the shape of spacetime itself.
+
+33
+00:02:50,107 --> 00:02:53,429
+Every possible future has to fit inside this
+
+34
+00:02:53,179 --> 00:02:53,941
+cone.
+
+35
+00:03:01,691 --> 00:03:04,053
+You're always moving through spacetime.
+
+36
+00:03:04,603 --> 00:03:08,074
+Sit still, and all of that motion goes into time.
+
+37
+00:03:08,624 --> 00:03:11,672
+Move through space, and you take some of it away
+
+38
+00:03:11,422 --> 00:03:12,416
+from time.
+
+39
+00:03:18,165 --> 00:03:21,508
+So the traveller's clock shows less time: shrunk
+
+40
+00:03:21,258 --> 00:03:23,216
+by exactly this factor.
+
+41
+00:03:30,465 --> 00:03:33,190
+One minus sign changes everything.
+
+42
+00:03:34,740 --> 00:03:37,828
+In space, the straight path is the shortest.
+
+43
+00:03:38,177 --> 00:03:41,160
+In spacetime, the straight path takes the most
+
+44
+00:03:40,910 --> 00:03:41,713
+time.
+
+45
+00:03:48,563 --> 00:03:50,370
+Forget the trampoline.
+
+46
+00:03:50,920 --> 00:03:54,413
+For everyday things, like a falling apple, gravity
+
+47
+00:03:54,163 --> 00:03:56,333
+is mostly not bent space.
+
+48
+00:03:56,383 --> 00:03:57,956
+It's bent time.
+
+49
+00:03:59,305 --> 00:04:02,659
+Down here, closer to the ground, clocks tick more
+
+50
+00:04:02,409 --> 00:04:03,268
+slowly.
+
+51
+00:04:06,817 --> 00:04:08,881
+The apple isn't pulled down.
+
+52
+00:04:09,231 --> 00:04:12,306
+It follows the straightest possible path through
+
+53
+00:04:12,056 --> 00:04:15,450
+spacetime, and because time runs slower near
+
+54
+00:04:15,200 --> 00:04:18,249
+the ground, that path bends toward it.
+
+55
+00:04:35,999 --> 00:04:37,764
+You are not a moment.
+
+56
+00:04:39,513 --> 00:04:41,278
+You are the whole thread.
+

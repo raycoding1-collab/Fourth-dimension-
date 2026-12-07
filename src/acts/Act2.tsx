@@ -11,6 +11,7 @@ import {useProjector} from '../lib/useProjector';
 import {assertTimelike, worldline, type V3} from '../lib/physics';
 import {noise1} from '../lib/random';
 import {C} from '../theme';
+import {actSeconds, cue} from '../timing';
 
 // ACT 2: THE FLATLANDERS. A 2D creature on the pond's surface. Each moment
 // is one glass sheet; stacked, its whole history is one spiraling filament.
@@ -31,12 +32,17 @@ const pos2d = (t: number): [number, number] => {
 };
 const WL: V3[] = assertTimelike(worldline(pos2d, 0, H, 700), 'flatlander', 0.85);
 
+const SHEET = cue('a2.sheet');
+const STACK = cue('a2.stack');
+const TIME = cue('a2.time');
+const US = cue('a2.us');
+const END = actSeconds('Act2');
 const BEAT = {
-	topdown: [0, 8],
-	tilt: [8, 16],
-	stack: [16, 36],
-	pull: [36, 44],
-	out: [46, 50],
+	topdown: [0, SHEET.start],
+	tilt: [SHEET.start - 0.4, SHEET.end + 1.6],
+	stack: [STACK.start - 0.3, TIME.start - 0.6],
+	pull: [TIME.start - 1.2, US.start + 0.5],
+	out: [US.end, END],
 } as const;
 
 // Sheets arrive faster and faster: the k-th sheet lands at time T(k).
@@ -106,8 +112,8 @@ export const Act2: React.FC = () => {
 	const fade = 1 - smooth(remap(t, ...BEAT.out));
 
 	return (
-		<ActFrame lift={0.5}>
-			<Stage cam={cam}>
+		<ActFrame>
+			<Stage cam={cam} env={{nebula: 0.55, stars: 0.8, dust: 0.45, dustCenter: [0, 7, 0], dustSize: 13, focus: 26, aperture: 1.1, seed: 7}}>
 				{sheets}
 				{t < BEAT.stack[0] + 1 ? (
 					<Filament points={flatTrail} progress={flatProg} start={Math.max(0, flatProg - 0.35)} radius={0.02} base={0.6} tip={0.8} opacity={1 - smooth(remap(t, BEAT.stack[0], BEAT.stack[0] + 1))} />

@@ -11,6 +11,7 @@ import type {CamSpec} from '../lib/camera';
 import {useProjector} from '../lib/useProjector';
 import {assertTimelike, properTimes, ticks, worldline, type V3} from '../lib/physics';
 import {C, FONT} from '../theme';
+import {actSeconds, cue, word} from '../timing';
 
 // ACT 5: THE STRANGE GEOMETRY OF TIME.
 // Two fireflies hatch from one event. One hovers; one flies a loop at a
@@ -67,25 +68,37 @@ if (HOVER_TICKS.length !== 11 || TRAVEL_TICKS.length !== 9 || Math.abs(TAU_TRAVE
 	throw new Error(`[guardrail 4] bead count mismatch: ${HOVER_TICKS.length - 1} vs ${TRAVEL_TICKS.length - 1} (tau=${TAU_TRAVEL})`);
 }
 
+const ALWAYS = cue('a5.always');
+const MOVE = cue('a5.move');
+const CLOCK = cue('a5.clock');
+const MINUS = cue('a5.minus');
+const MINUS_W = word('a5.minus', 'minus');
+const SPACE = cue('a5.space');
+const MOST = cue('a5.most');
+const END = actSeconds('Act5');
+const FACTOR = word('a5.clock', 'factor');
+const LESS = word('a5.clock', 'less');
 const BEAT = {
 	hatch: [0.5, 3],
-	fly: [5, 21],
-	reunion: 21,
-	dilation: [25, 34],
-	pyth: [35, 38],
-	flip: [38.5, 40.5],
-	morph: [41, 44],
-	minus: [44.5, 47.5],
-	straight: [49, 54],
+	fly: [ALWAYS.start - 0.4, MOVE.end + 1.6],
+	reunion: MOVE.end + 1.6,
+	dilation: [CLOCK.start - 0.8, CLOCK.end + 0.2],
+	pyth: [CLOCK.end + 1.6, CLOCK.end + 3.4],
+	flip: [CLOCK.end + 3.8, CLOCK.end + 5.0],
+	morph: [CLOCK.end + 5.2, MINUS_W.start - 0.1],
+	minus: [MINUS_W.start, MINUS_W.start + 3],
+	straight: [MOST.start, END - 0.4],
 } as const;
 
 export const Act5: React.FC = () => {
 	const t = useTime();
 	const u = useUnit();
 
+	const crane = easeInOut(remap(t, 0.5, BEAT.reunion + 2));
 	const cam: CamSpec = {
-		pos: [8.6 + 0.6 * Math.sin(t * 0.03), 9.6, 15.8],
-		target: [1.0, 4.9, 0],
+		// crane up with the two worldlines as they are drawn, then settle wide
+		pos: [8.6 + 0.6 * Math.sin(t * 0.03) - 2.5 * (1 - crane), lerp(3.5, 9.6, crane), lerp(10.5, 15.8, crane)],
+		target: [1.0, lerp(1.4, 4.9, crane), 0],
 		fov: 42,
 		shiftX: lerp(0, -0.2, easeInOut(remap(t, BEAT.reunion + 1, BEAT.dilation[0] + 1))),
 	};
@@ -125,8 +138,8 @@ export const Act5: React.FC = () => {
 	const minusPulse = minus > 0 ? 0.6 + 0.4 * Math.cos((t - BEAT.minus[0]) * 3.2) * Math.exp(-(t - BEAT.minus[0]) * 0.25) : 0;
 
 	return (
-		<ActFrame lift={0.6}>
-			<Stage cam={cam}>
+		<ActFrame>
+			<Stage cam={cam} env={{nebula: 0.7, stars: 0.9, dust: 0.45, dustCenter: [1, 5, 0], dustSize: 11, focus: 17, aperture: 1.1, seed: 17}}>
 				{/* hatch and reunion events */}
 				<GlassSheet position={[0.9, 0, 0]} size={[5, 3.2]} opacity={0.6 * hatch} edge={0.5} face={0.6} seed={1} />
 				<GlassSheet position={[0.9, T, 0]} size={[5, 3.2]} opacity={smooth(remap(t, BEAT.reunion - 1, BEAT.reunion + 0.5)) * 0.6} edge={0.5} face={0.6} seed={4} />
@@ -143,7 +156,7 @@ export const Act5: React.FC = () => {
 					</>
 				) : null}
 			</Stage>
-			<Label x={hatchP.x} y={hatchP.y} dy={40} size={13} opacity={hatch * 0.75 * (1 - smooth(remap(t, 30, 33)))}>
+			<Label x={hatchP.x} y={hatchP.y} dy={40} size={13} opacity={hatch * 0.75 * (1 - smooth(remap(t, BEAT.dilation[0], BEAT.dilation[0] + 2)))}>
 				one event: they hatch
 			</Label>
 			<Label x={reunionP.x} y={reunionP.y} dy={-44} size={13} opacity={smooth(remap(t, BEAT.reunion, BEAT.reunion + 1)) * 0.8}>
@@ -165,8 +178,8 @@ export const Act5: React.FC = () => {
 				<div style={{fontFamily: FONT, fontSize: 14 * u, letterSpacing: '0.3em', textTransform: 'uppercase', color: C.white, opacity: 0.55 * smooth(remap(dil, 0, 0.15)), marginBottom: 18 * u}}>
 					time on the moving clock
 				</div>
-				<Equation id="dilation" exPx={24 * u} draw={dil * 1.6} glow={{'t-tau': window4(t, 29, 29.5, 30.5, 31.5), 't-root': window4(t, 31, 31.5, 33, 34)}} glowColor={{'t-tau': C.amber, 't-root': C.amber}} />
-				<div style={{fontFamily: FONT, fontSize: 15 * u, color: C.white, opacity: 0.55 * smooth(remap(t, 33, 34)) * (1 - smooth(remap(t, BEAT.pyth[0], BEAT.pyth[0] + 1))), marginTop: 14 * u, letterSpacing: '0.04em'}}>
+				<Equation id="dilation" exPx={24 * u} draw={dil * 1.6} glow={{'t-tau': window4(t, LESS.start - 0.3, LESS.start, LESS.end + 0.5, LESS.end + 1.2), 't-root': window4(t, FACTOR.start - 0.3, FACTOR.start, FACTOR.end + 1.2, FACTOR.end + 2.2)}} glowColor={{'t-tau': C.amber, 't-root': C.amber}} />
+				<div style={{fontFamily: FONT, fontSize: 15 * u, color: C.white, opacity: 0.55 * smooth(remap(t, FACTOR.end + 0.4, FACTOR.end + 1.2)) * (1 - smooth(remap(t, BEAT.pyth[0], BEAT.pyth[0] + 1))), marginTop: 14 * u, letterSpacing: '0.04em'}}>
 					v = 0.6 c, Δt = 10 ticks → Δτ = 10 × 0.8 = 8 ticks
 				</div>
 			</div>
@@ -174,11 +187,11 @@ export const Act5: React.FC = () => {
 			{/* the minus-sign reveal */}
 			<div style={{position: 'absolute', left: eqX, top: 560 * u, display: 'flex', alignItems: 'center', gap: 30 * u}}>
 				<div style={{position: 'relative', width: 11.9 * 17 * u, height: 40 * u}}>
-					<div style={{position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: (1 - flip) * (1 - 0.5 * smooth(remap(t, 43, 45)))}}>
+					<div style={{position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: (1 - flip) * (1 - 0.5 * smooth(remap(t, BEAT.morph[0], BEAT.morph[1])))}}>
 						<Equation id="pythagoras" exPx={17 * u} draw={pyth * 1.6} />
 					</div>
-					<div style={{position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: flip * (1 - 0.5 * smooth(remap(t, 43, 45)))}}>
-						<Equation id="pythagorasFlipped" exPx={17 * u} draw={1} glow={{'t-plus': window4(t, 41, 41.5, 42.5, 43.5)}} />
+					<div style={{position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', opacity: flip * (1 - 0.5 * smooth(remap(t, BEAT.morph[0], BEAT.morph[1])))}}>
+						<Equation id="pythagorasFlipped" exPx={17 * u} draw={1} glow={{'t-plus': window4(t, BEAT.minus[0] - 0.4, BEAT.minus[0], BEAT.minus[0] + 0.5, BEAT.minus[0] + 1.5) * 1.2}} glowColor={{'t-plus': C.magenta}} />
 					</div>
 				</div>
 				<div style={{opacity: smooth(remap(morph, 0, 0.3))}}>
@@ -188,7 +201,8 @@ export const Act5: React.FC = () => {
 					id="interval"
 					exPx={17 * u}
 					draw={clamp(morph * 1.3)}
-					termColor={{'t-minus': minus > 0 ? '#FFD3E4' : C.white}}
+					termColor={{'t-minus': '#FFD3E4'}}
+					termOpacity={{'t-minus': smooth(remap(t, BEAT.minus[0] - 0.05, BEAT.minus[0] + 0.25))}}
 					glow={{'t-minus': minusPulse * 1.6}}
 					glowColor={{'t-minus': C.magenta}}
 				/>
@@ -204,14 +218,14 @@ export const Act5: React.FC = () => {
 					fontSize: 19 * u,
 					lineHeight: 1.5,
 					color: C.white,
-					opacity: 0.75 * window4(t, BEAT.minus[0] + 1, BEAT.minus[0] + 2, 54, 55),
+					opacity: 0.75 * window4(t, SPACE.start - 0.4, SPACE.start + 0.6, END - 1.2, END - 0.2),
 				}}
 			>
 				In space, the straight path is the <i>shortest</i>.
 				<br />
 				In spacetime, the straight path takes the <b style={{fontWeight: 500, color: C.amber}}>most</b> time.
 			</div>
-			<Caption pos="bl" opacity={window4(t, 1, 2.5, 52, 55)}>
+			<Caption pos="bl" opacity={window4(t, 1, 2.5, END - 2, END - 0.3)}>
 				One dimension of space hidden.
 			</Caption>
 		</ActFrame>

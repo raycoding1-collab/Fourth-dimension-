@@ -7,7 +7,12 @@
     "studio": "remotion studio src/index.ts",
     "equations": "node scripts/build-equations.mjs",
     "stills": "bash scripts/render-stills.sh",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "narrate": "/home/user/tts/venv/bin/python scripts/narrate.py",
+    "sound:events": "esbuild scripts/sound-events.ts --bundle --platform=node --format=cjs --external:remotion --outfile=out/sound-events.cjs --log-level=warning && node out/sound-events.cjs",
+    "sound": "npm run sound:events && /home/user/tts/venv/bin/python scripts/sound.py",
+    "keyframes": "bash scripts/keyframes.sh",
+    "film": "bash scripts/render-film.sh"
   },
   "license": "UNLICENSED",
   "dependencies": {

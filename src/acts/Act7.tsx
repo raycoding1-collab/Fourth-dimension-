@@ -6,7 +6,7 @@ import {Glow} from '../three/Glow';
 import {GlassSheet} from '../three/GlassSheet';
 import {Threads} from '../three/Threads';
 import {ActFrame, Backdrop, useUnit} from '../ui/Frame';
-import {easeInOut, lerp, remap, smooth, useTime} from '../lib/anim';
+import {easeInOut, lerp, remap, smooth, useTime, window4} from '../lib/anim';
 import {lerpCam, type CamSpec} from '../lib/camera';
 import {useProjector} from '../lib/useProjector';
 import {assertTimelike, type V3} from '../lib/physics';
@@ -14,20 +14,24 @@ import {mulberry32, noise1} from '../lib/random';
 import {pointAt} from '../three/util';
 import {Title} from './Act0';
 import {C} from '../theme';
+import {actSeconds, cue} from '../timing';
 
 // ACT 7: YOU. A person on the shore. Their worldline: a long thread from
 // birth upward, touched by other threads (people, places). Then billions
 // of worldlines braided into a loom, with NOW drifting up through it.
 
 const TOP = 26;
+const MOMENT = cue('a7.moment');
+const THREAD = cue('a7.thread');
+const END = actSeconds('Act7');
 const BEAT = {
-	pond: [0, 6],
-	thread: [6, 13],
-	loom: [13, 24],
-	back: [24, 26],
-	blink: 26.4,
-	black: [27.3, 27.8],
-	card: [27.8, 30],
+	pond: [0, 5],
+	thread: [5, 11],
+	loom: [11, THREAD.end + 4.5],
+	back: [THREAD.end + 4.5, THREAD.end + 6.5],
+	blink: THREAD.end + 7.0,
+	black: [THREAD.end + 7.9, THREAD.end + 8.4],
+	card: [THREAD.end + 8.6, END],
 } as const;
 
 const nX = noise1(301);
@@ -138,16 +142,18 @@ export const Act7: React.FC = () => {
 	const blink = Math.exp(-Math.pow((t - BEAT.blink) / 0.25, 2));
 	const ffGlow = (0.5 + 0.5 * Math.sin(t * 2.3)) * (t < BEAT.back[0] ? 1 : 0) + blink;
 	const black = smooth(remap(t, ...BEAT.black));
+	// "You are the whole thread": the thread lights end to end.
+	const whole = window4(t, THREAD.start, THREAD.start + 0.8, BEAT.back[0], BEAT.back[1]);
 
 	const meetPts = useMemo(() => MEET_Y.map((y) => [...own(y)] as [number, number]).map(([x, z], i) => [x, MEET_Y[i], z] as V3), []);
 	const ownHead = pointAt(OWN, ownProg);
 
 	return (
-		<ActFrame lift={0.7}>
+		<ActFrame>
 			<AbsoluteFill style={{opacity: spaceOn}}>
-				<Stage cam={cam}>
+				<Stage cam={cam} env={{nebula: 1, stars: 1, dust: 0.55, dustCenter: [0, now, 0], dustSize: 16, focus: 30, aperture: 1.2, seed: 23, bloom: 0.65}}>
 					<Threads positions={LOOM.positions} alphas={LOOM.alphas} opacity={loomOn * 1.25} now={now} nowW={0.35} nowK={2.5} fade={[24, 62, 0.8]} />
-					<Filament points={OWN} progress={ownProg} radius={0.022} haloRadius={0.18} halo={0.45} base={1.1} tip={1.2} endFade={1.5} />
+					<Filament points={OWN} progress={ownProg} radius={0.022} haloRadius={0.18} halo={0.3 + 0.25 * whole} base={0.8 + 0.4 * whole} tip={1.2} endFade={1.5} />
 					{MEETERS.map((p, i) => (
 						<Filament key={i} points={p} radius={0.009} halo={0.22} endFade={2.5} base={0.5 * smooth(remap(ownProg * (DEATH - BIRTH) + BIRTH, MEET_Y[i] - 2, MEET_Y[i]))} tip={0} color="#FFD08A" />
 					))}

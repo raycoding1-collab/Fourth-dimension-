@@ -12,21 +12,27 @@ import {useProjector} from '../lib/useProjector';
 import {assertTimelike, worldline, type V3} from '../lib/physics';
 import {mulberry32, noise1} from '../lib/random';
 import {C, FONT} from '../theme';
+import {actSeconds, cue} from '../timing';
 
 // ACT 4: THE COSMIC SPEED LIMIT. Light cones at exactly 45 degrees (c = 1).
 // The firefly's worldline stays inside its own cone everywhere. A ghost
 // worldline tilts toward the wall, and shatters.
 
 const H = 4.6; // cone height
+const NOTHING = cue('a4.nothing');
+const RULE = cue('a4.rule');
+const SHAPE = cue('a4.shape');
+const FUT = cue('a4.future');
+const END = actSeconds('Act4');
 const BEAT = {
-	line: [0, 4],
-	flash: 4.2,
-	cones: [5, 11],
-	labels: [11.5, 14],
-	mini: [16, 21],
-	ghost: [22, 29.6],
-	shatter: 29.6,
-	futures: [33, 39],
+	line: [0, 3.4],
+	flash: 3.7,
+	cones: [4.3, 8.8],
+	labels: [7.6, 9.4],
+	ghost: [NOTHING.start - 3.2, NOTHING.end + 0.5],
+	shatter: NOTHING.end + 0.5,
+	mini: [RULE.start - 0.5, SHAPE.end],
+	futures: [FUT.start - 0.3, FUT.end + 1.2],
 } as const;
 
 const nW = noise1(77);
@@ -63,7 +69,8 @@ export const Act4: React.FC = () => {
 	const t = useTime();
 	const u = useUnit();
 	const cam: CamSpec = {
-		pos: [2.2 * Math.sin(t * 0.02), 2.4, 26.5 - 1.5 * smooth(remap(t, 0, 30))],
+		// starts close on the firefly, pulls back as the cones open, then drifts
+		pos: [2.4 * Math.sin(t * 0.035), 2.4 - 1.0 * easeInOut(remap(t, 0, BEAT.cones[1])), 12 + 14.5 * easeInOut(remap(t, 1.5, BEAT.cones[1] + 1)) - 1.5 * smooth(remap(t, BEAT.futures[0], END))],
 		target: [0, 0.1, 0],
 		fov: 30,
 	};
@@ -95,7 +102,7 @@ export const Act4: React.FC = () => {
 	const a0 = Math.atan2(up.y - apex.y, up.x - apex.x);
 	const a1 = Math.atan2(diag.y - apex.y, diag.x - apex.x);
 	const rr = 92 * u;
-	const markOn = window4(t, BEAT.cones[1] - 1, BEAT.cones[1] + 1, 36, 38);
+	const markOn = window4(t, BEAT.cones[1] - 1, BEAT.cones[1] + 1, END - 3, END - 1);
 
 	const lf = project([-1.75, H * 0.66, 0]);
 	const lp = project([1.75, -H * 0.66, 0]);
@@ -104,8 +111,8 @@ export const Act4: React.FC = () => {
 	const gl = project([gdir[0] * ghostLen * 0.7, gdir[1] * ghostLen * 0.7, 0]);
 
 	return (
-		<ActFrame lift={0.6}>
-			<Stage cam={cam}>
+		<ActFrame>
+			<Stage cam={cam} env={{nebula: 0.8, stars: 1, dust: 0.5, dustSize: 12, focus: cam.pos[2], aperture: 1.0, seed: 13, bloom: 0.6}}>
 				<LightCone apex={[0, 0, 0]} height={H} dir={1} reveal={cone} phase={t * 0.35} opacity={0.7} />
 				<LightCone apex={[0, 0, 0]} height={H} dir={-1} reveal={cone} phase={-t * 0.35} opacity={0.7} />
 				{/* the edge of light: a 45 degree ray, drawn once */}
@@ -170,10 +177,10 @@ export const Act4: React.FC = () => {
 			<Label x={gl.x} y={gl.y} size={15} tracking={0.12} weight={400} dx={-70} opacity={window4(t, BEAT.ghost[0] + 1, BEAT.ghost[0] + 2, BEAT.shatter + 0.3, BEAT.shatter + 1.2) * 0.85} color={C.amber}>
 				{`v = ${vShown.toFixed(2)} c`}
 			</Label>
-			<Caption pos="bl" opacity={window4(t, BEAT.cones[0] + 1, BEAT.cones[0] + 3, 37, 39.5)} accent={C.cyan}>
+			<Caption pos="bl" opacity={window4(t, BEAT.cones[0] + 1, BEAT.cones[0] + 3, END - 2.5, END - 0.3)} accent={C.cyan}>
 				Units where light speed c = 1, so light travels at exactly 45°.
 			</Caption>
-			<Caption pos="tl" opacity={window4(t, 0.5, 2, 37, 39.5)}>
+			<Caption pos="tl" opacity={window4(t, 0.5, 2, END - 2.5, END - 0.3)}>
 				One dimension of space hidden.
 			</Caption>
 		</ActFrame>

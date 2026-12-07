@@ -12,6 +12,7 @@ import {useProjector} from '../lib/useProjector';
 import {assertTimelike, worldline, type V3} from '../lib/physics';
 import {mulberry32} from '../lib/random';
 import {C} from '../theme';
+import {actSeconds, cue} from '../timing';
 
 // ACT 3: OUR BLOCK, AND WHOSE 'NOW'?
 // One space dimension hidden. The Sun is a straight column; Earth's orbit
@@ -43,20 +44,31 @@ const THETA = Math.atan(V);
 // Distant years sink into the dark.
 const DEPTH: [number, number, number] = [30, 95, 0.75];
 
+const CIRCLES = cue('a3.circles');
+const SPIRALS = cue('a3.spirals');
+const SLICE = cue('a3.slice');
+const NOWL = cue('a3.now');
+const MOVING = cue('a3.moving');
+const HOLDS = cue('a3.holds');
+const NEITHER = cue('a3.neither');
+const BLOCKL = cue('a3.block');
+const END = actSeconds('Act3');
 const BEAT = {
-	top: [0, 6],
-	tilt: [6, 12],
-	dolly: [12, 28],
-	glide: [28, 38],
-	sim: [38, 60],
-	block: [60, 70],
+	top: [0, 3.2],
+	tilt: [3.2, CIRCLES.start],
+	dolly: [CIRCLES.start - 0.3, SPIRALS.end + 3.5],
+	glide: [SLICE.start - 0.3, NOWL.end + 2.8],
+	sim: [MOVING.start - 1.8, NEITHER.end + 1.2],
+	block: [BLOCKL.start - 0.6, END],
+	observers: [MOVING.start - 0.2, MOVING.end],
+	fan: [HOLDS.start - 0.6, HOLDS.end + 0.6],
 } as const;
 
 export const Act3: React.FC = () => {
 	const t = useTime();
 
 	// NOW: the present slice drifts upward all act long, faster in the glide.
-	const now = lerp(-2, 3, remap(t, 0, 28)) + 11 * easeInOut(remap(t, ...BEAT.glide)) + 1.2 * remap(t, 38, 70);
+	const now = lerp(-2, 3, remap(t, 0, BEAT.dolly[1])) + 11 * easeInOut(remap(t, ...BEAT.glide)) + 1.2 * remap(t, BEAT.glide[1], END);
 	const yM = now; // the meeting event sits on our NOW during the beat
 
 	const camTop: CamSpec = {pos: [0.01, now + 9, 0.01], target: [0, now, 0], fov: 36};
@@ -71,7 +83,7 @@ export const Act3: React.FC = () => {
 	else if (t < BEAT.tilt[1]) cam = lerpCam(camTop, camClose, easeInOut(remap(t, ...BEAT.tilt)));
 	else if (t < BEAT.dolly[1]) cam = lerpCam(camClose, camWide, easeInOut(remap(t, ...BEAT.dolly)));
 	else if (t < BEAT.glide[1]) cam = lerpCam(camWide, camGlide, easeInOut(remap(t, ...BEAT.glide)));
-	else if (t < BEAT.sim[1]) cam = lerpCam(camGlide, camSim, easeInOut(remap(t, BEAT.sim[0], BEAT.sim[0] + 6)));
+	else if (t < BEAT.sim[1]) cam = lerpCam(camGlide, camSim, easeInOut(remap(t, BEAT.sim[0], BEAT.observers[1])));
 	else cam = lerpCam(camSim, camBlock, easeInOut(remap(t, ...BEAT.block)));
 	const project = useProjector(cam);
 
@@ -80,11 +92,11 @@ export const Act3: React.FC = () => {
 	const lo = frac(now - reveal);
 	const hi = frac(now + reveal * 0.8);
 	const past = frac(now);
-	const simOn = window4(t, BEAT.sim[0] + 3, BEAT.sim[0] + 6, BEAT.sim[1] + 3, BEAT.block[1]);
+	const simOn = window4(t, BEAT.sim[0] + 0.5, BEAT.observers[0] + 0.5, BEAT.block[0] + 3, END - 0.5);
 	const helixDim = 1 - 0.55 * simOn;
 
 	const [ex, ez] = earth(now);
-	const fan = easeInOut(remap(t, BEAT.sim[0] + 9, BEAT.sim[0] + 14));
+	const fan = easeInOut(remap(t, ...BEAT.fan));
 	const tilt = THETA * fan;
 
 	// Events scattered through the block near the meeting point.
@@ -116,15 +128,15 @@ export const Act3: React.FC = () => {
 	const meet = project([MX, yM, 0]);
 	const lblYou = project([MX, yM + 5.4, 0]);
 	const lblThem = project([MX + 5.4 * V, yM + 5.4, 0]);
-	const lblNow = project([MX - 6.5, yM, 3]);
+	const lblNow = project([MX - 3.2, yM, 3]);
 	const lblTheirNow = project([MX + 4.5, yM + V * 4.5, 3]);
-	const capHidden = window4(t, 0.6, 2.2, 66, 69.5);
-	const capScale = window4(t, BEAT.dolly[0] + 3, BEAT.dolly[0] + 5, BEAT.glide[1] - 2, BEAT.glide[1]);
+	const capHidden = window4(t, 0.6, 2.2, END - 3, END - 0.5);
+	const capScale = window4(t, SPIRALS.start, SPIRALS.start + 1.5, BEAT.glide[0] + 2, BEAT.glide[0] + 4);
 	const nowLbl = project([R + 2.6, now, -2.6]);
 
 	return (
-		<ActFrame lift={0.7}>
-			<Stage cam={cam}>
+		<ActFrame>
+			<Stage cam={cam} env={{nebula: 0.9, stars: 1, dust: 0.5, dustCenter: [0, now, 0], dustSize: 18, focus: 24, aperture: 1.2, seed: 11}}>
 				<Filament points={SUN} start={lo} progress={Math.min(past, hi)} radius={0.07} haloRadius={0.45} halo={0.45} base={1.1 * helixDim} tip={0} color="#FFD49A" endFade={6} fade={DEPTH} />
 				<Filament points={SUN} start={past} progress={hi} radius={0.05} haloRadius={0.3} halo={0.3} base={0.4 * helixDim} tip={0} color="#FFD49A" endFade={6} fade={DEPTH} />
 				<Filament points={HELIX} start={lo} progress={Math.min(past, hi)} radius={0.04} haloRadius={0.26} halo={0.45} base={helixDim} tip={0} endFade={8} fade={DEPTH} />
@@ -136,13 +148,13 @@ export const Act3: React.FC = () => {
 					<Filament points={RING} color={C.white} radius={0.008} halo={0.2} base={0.45 * helixDim} tip={0} />
 				</group>
 				{/* NOW */}
-				<GlassSheet position={[MX * 0.4 * simOn, now, 0]} size={[8 + 18 * simOn, 8 + 2 * simOn]} tint={C.white} edgeColor={C.white} edge={1.1} face={1.5} edgeW={0.04} seed={2} sheenPos={4} />
+				<GlassSheet position={[MX * 0.4 * simOn, now, 0]} size={[8 + 18 * simOn, 8 + 2 * simOn]} tint={C.white} edgeColor={C.white} edge={0.8 + 0.3 * simOn} face={0.75 + 0.6 * simOn} edgeW={0.04} seed={2} sheenPos={4} />
 				{/* the simultaneity beat */}
 				{simOn > 0 ? (
 					<>
-						<Filament points={you} radius={0.035} base={simOn} progress={smooth(remap(t, BEAT.sim[0] + 2, BEAT.sim[0] + 5))} />
-						<Filament points={them} radius={0.035} base={simOn} progress={smooth(remap(t, BEAT.sim[0] + 4, BEAT.sim[0] + 7))} />
-						<Glow position={[MX, yM, 0]} size={0.9} color={C.white} intensity={simOn * (0.8 + 0.4 * Math.exp(-Math.pow(t - BEAT.sim[0] - 9, 2)))} />
+						<Filament points={you} radius={0.035} base={simOn} progress={smooth(remap(t, BEAT.observers[0], BEAT.observers[0] + 2.5))} />
+						<Filament points={them} radius={0.035} base={simOn} progress={smooth(remap(t, BEAT.observers[0] + 1.2, BEAT.observers[1]))} />
+						<Glow position={[MX, yM, 0]} size={0.9} color={C.white} intensity={simOn * (0.8 + 0.5 * Math.exp(-Math.pow(t - BEAT.fan[0], 2)))} />
 						<group position={[MX, yM, 0]} rotation={[0, 0, tilt]}>
 							<GlassSheet position={[0, 0, 0]} size={[13, 8]} tint="#FFE2B8" edgeColor="#FFE2B8" edge={1.0 * simOn * fan} face={1.3 * simOn * fan} edgeW={0.04} seed={6} opacity={fan > 0 ? 1 : 0} />
 						</group>
@@ -158,13 +170,13 @@ export const Act3: React.FC = () => {
 					</>
 				) : null}
 			</Stage>
-			<Label x={nowLbl.x} y={nowLbl.y} size={18} weight={500} tracking={0.4} opacity={window4(t, 9, 11, 36, 38)} glow={C.white} align="left">
+			<Label x={nowLbl.x} y={nowLbl.y} size={18} weight={500} tracking={0.4} opacity={window4(t, NOWL.start - 0.3, NOWL.start + 0.6, BEAT.glide[1] - 1, BEAT.glide[1])} glow={C.white} align="left">
 				now
 			</Label>
-			<Label x={lblYou.x} y={lblYou.y} size={14} opacity={simOn * 0.85} dy={-16}>
+			<Label x={lblYou.x} y={lblYou.y} size={14} opacity={simOn * 0.85} dy={-16} dx={-14} align="right">
 				you
 			</Label>
-			<Label x={lblThem.x} y={lblThem.y} size={14} opacity={simOn * 0.85} dy={-16}>
+			<Label x={lblThem.x} y={lblThem.y} size={14} opacity={simOn * 0.85} dy={-16} dx={14} align="left">
 				someone moving past
 			</Label>
 			<Label x={lblNow.x} y={lblNow.y} size={14} opacity={simOn * 0.85} align="right" color={C.white}>
@@ -173,7 +185,7 @@ export const Act3: React.FC = () => {
 			<Label x={lblTheirNow.x} y={lblTheirNow.y} size={14} opacity={simOn * fan * 0.85} align="left" dx={10} color="#FFE2B8">
 				their now
 			</Label>
-			<Label x={meet.x} y={meet.y} size={12} opacity={simOn * window4(t, BEAT.sim[0] + 7, BEAT.sim[0] + 8, BEAT.sim[0] + 15, BEAT.sim[0] + 17) * 0.7} dy={26}>
+			<Label x={meet.x} y={meet.y} size={12} opacity={simOn * window4(t, BEAT.observers[1] - 0.5, BEAT.observers[1] + 0.5, BEAT.fan[1], BEAT.fan[1] + 1.5) * 0.7} dy={30} dx={22} align="left">
 				where they meet
 			</Label>
 			<Caption pos="tl" opacity={capHidden}>

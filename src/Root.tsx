@@ -1,5 +1,5 @@
 import React from 'react';
-import {Composition, Series} from 'remotion';
+import {Audio, Composition, Series, staticFile} from 'remotion';
 import {ACTS, PREVIEW_FPS} from './timing';
 import {Act0} from './acts/Act0';
 import {Act1} from './acts/Act1';
@@ -16,6 +16,8 @@ const frames = (s: number) => Math.round(s * PREVIEW_FPS);
 
 /** The master sequence: one composition per act, assembled. */
 const Film: React.FC = () => (
+	<>
+	<Audio src={staticFile('audio/mix.wav')} />
 	<Series>
 		{ACTS.map((a) => (
 			<Series.Sequence key={a.id} durationInFrames={frames(a.seconds)} name={`${a.id}: ${a.title}`}>
@@ -23,6 +25,7 @@ const Film: React.FC = () => (
 			</Series.Sequence>
 		))}
 	</Series>
+	</>
 );
 
 export const RemotionRoot: React.FC = () => (

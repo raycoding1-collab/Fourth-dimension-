@@ -6,6 +6,7 @@ import {Glow} from '../three/Glow';
 import {ActFrame, useUnit} from '../ui/Frame';
 import {clamp, easeInOut, remap, smooth, useTime} from '../lib/anim';
 import {useProjector} from '../lib/useProjector';
+import {cue} from '../timing';
 import type {CamSpec} from '../lib/camera';
 import type {V3} from '../lib/physics';
 import {pointAt} from '../three/util';
@@ -45,36 +46,48 @@ const REFLECT: V3[] = PATH.map(([x, y, z], i) => [x + 0.015 * Math.sin(i * 0.11)
 
 const BLINKS = [
 	{u: 0.13, t: 1.6},
-	{u: 0.43, t: 3.5},
-	{u: 0.71, t: 5.3},
+	{u: 0.43, t: 3.6},
+	{u: 0.71, t: 5.4},
 ];
+// Beats, from the narration.
+const PHOTO = cue('a0.photo');
+const WHEN = cue('a0.when');
+const EXPO: [number, number] = [PHOTO.start - 1.2, PHOTO.end - 0.2];
+const TITLE_IN = WHEN.end + 0.9;
 const TITLE = 'THE THICKNESS OF NOW';
 
-const CAM: CamSpec = {pos: [0, 0.05, 9.5], target: [0, 0.1, 0], fov: 34};
+
 
 export const Act0: React.FC = () => {
 	const t = useTime();
 	const u = useUnit();
 	const {width, height} = useVideoConfig();
+	// Black at first; the dusk comes up only after the first blinks.
+	const env = {gain: smooth(remap(t, 2.4, 8.5)), sky: 'dusk' as const, stars: 0.55 * smooth(remap(t, 4, 12)), nebula: 0, dust: 0.35, dustCenter: [0, 0.4, 2] as [number, number, number], dustSize: 7, focus: 10, aperture: 1.4, seed: 3};
+	// A slow, steady push-in across the whole act; the title holds the frame.
+	const push = easeInOut(remap(t, 0, TITLE_IN + 2));
+	const CAM: CamSpec = {pos: [0.25 - 0.25 * push, 0.05 + 0.08 * push, 11.5 - 2.2 * push], target: [0, 0.12, 0], fov: 34};
 	const project = useProjector(CAM);
 	const horizon = project([0, CAM.pos[1], -5000]).y / height;
 
 	// Long exposure: the curve draws on through the three blink points.
-	const expo = easeInOut(remap(t, 6.6, 10.6));
-	const dim = 1 - 0.55 * smooth(remap(t, 13, 17));
+	const expo = easeInOut(remap(t, ...EXPO));
+	const dim = 1 - 0.55 * smooth(remap(t, TITLE_IN, TITLE_IN + 4));
 	const blinkPts = useMemo(() => BLINKS.map((b) => pointAt(PATH, b.u)), []);
 
-	const titleT = remap(t, 12.6, 17.2);
-	const titleOut = 1 - smooth(remap(t, 18.6, 20));
+	const titleT = remap(t, TITLE_IN, TITLE_IN + 4.6);
+	const {durationInFrames, fps} = useVideoConfig();
+	const END = durationInFrames / fps;
+	const titleOut = 1 - smooth(remap(t, END - 1.6, END - 0.1));
 
 	return (
-		<ActFrame dusk={smooth(remap(t, 2.5, 8))} horizon={horizon} veil={1 - smooth(remap(t, 2.2, 7.5))}>
-			<Stage cam={CAM}>
+		<ActFrame horizon={horizon}>
+			<Stage cam={CAM} env={env}>
 				{BLINKS.map((b, i) => {
 					const dt = t - b.t;
 					// Firefly bioluminescence: ~0.25 s rise, ~0.7 s decay.
 					const env = dt < 0 ? 0 : dt < 0.25 ? smooth(dt / 0.25) : Math.exp(-(dt - 0.25) / 0.45);
-					const after = dt > 0 ? 0.18 * smooth(remap(t, 6.6, 9)) : 0;
+					const after = dt > 0 ? 0.18 * smooth(remap(t, EXPO[0], EXPO[0] + 2.4)) : 0;
 					return (
 						<React.Fragment key={i}>
 							<Glow position={blinkPts[i]} size={1.3} intensity={env * 1.4 * titleOut} core={40} />
@@ -109,7 +122,7 @@ export const Act0: React.FC = () => {
 					radius={0.014}
 					halo={0.4}
 					haloRadius={0.12}
-					base={0.13 * (1 - 0.6 * smooth(remap(t, 12.5, 15.5)))}
+					base={0.13 * (1 - 0.6 * smooth(remap(t, TITLE_IN - 0.5, TITLE_IN + 2.5)))}
 					blinks={BLINKS.map((b) => b.u)}
 					blinkW={0.02}
 					blinkK={0.5}
@@ -126,7 +139,7 @@ export const Act0: React.FC = () => {
 						right: '8%',
 						top: horizon * height,
 						height: 1.5 * u,
-						opacity: 0.35 * smooth(remap(t, 1, 7)) * titleOut,
+						opacity: 0.25 * smooth(remap(t, 3, 9)) * titleOut,
 						background: `linear-gradient(90deg, transparent, rgba(180,190,255,0.5) 30%, rgba(255,200,140,0.5) 55%, transparent)`,
 						filter: `blur(${0.6 * u}px)`,
 					}}
