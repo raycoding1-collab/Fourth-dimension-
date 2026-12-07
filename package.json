@@ -1,0 +1,29 @@
+{
+  "name": "the-thickness-of-now",
+  "version": "0.1.0",
+  "private": true,
+  "description": "THE THICKNESS OF NOW: a code-built animated film on time as the fourth dimension of spacetime",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "equations": "node scripts/build-equations.mjs",
+    "stills": "bash scripts/render-stills.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@react-three/fiber": "^9.4.0",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "^4.0.549",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "mathjax-full": "^3.2.2",
+    "typescript": "^7.0.2"
+  }
+}
